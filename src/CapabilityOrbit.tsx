@@ -1,0 +1,27 @@
+import {useEffect,useRef,useState} from 'react';
+import {motion,useAnimationFrame,useInView,useMotionValue,useReducedMotion,useScroll,useSpring,useTransform,type MotionValue} from 'framer-motion';
+import {ArrowLeft,ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react';
+import {services,p,type Lang,type Pair} from './content';
+function Node({i,angle,lang,open}:{i:number;angle:MotionValue<number>;lang:Lang;open:()=>void}){
+ const a=useTransform(angle,v=>(v+i*72)*Math.PI/180),x=useTransform(a,v=>Math.cos(v)*182),y=useTransform(a,v=>Math.sin(v)*135),scale=useTransform(a,v=>.84+(Math.sin(v)+1)*.08),zIndex=useTransform(a,v=>Math.round(10+Math.sin(v)*5));
+ return <motion.button className="eco-node" style={{x,y,scale,zIndex}} onClick={open} aria-label={services[i].title[lang==='en'?0:1]}><span className="eco-number">0{i+1}</span><span>{services[i].title[lang==='en'?0:1]}</span><ArrowUpRight size={17}/></motion.button>
+}
+function Clock({angle,running}:{angle:MotionValue<number>;running:boolean}){useAnimationFrame((_,d)=>{if(running)angle.set(angle.get()+Math.min(d,40)*.004)});return null}
+export default function CapabilityOrbit({lang,onOpen,blocked}:{lang:Lang;onOpen:(i:number)=>void;blocked:boolean}){
+ const t=(v:Pair)=>v[lang==='en'?0:1];const root=useRef<HTMLDivElement>(null),stage=useRef<HTMLDivElement>(null),start=useRef<[number,number]|null>(null),dragged=useRef(false);
+ const[index,setIndex]=useState(0),[paused,setPaused]=useState(false),[hover,setHover]=useState(false),[focus,setFocus]=useState(false),[visible,setVisible]=useState(true),[size,setSize]=useState(.8);
+ const reduced=useReducedMotion(),inView=useInView(root,{amount:.1}),ambient=useMotionValue(90),manual=useSpring(0,{stiffness:65,damping:23}),mx=useSpring(0),my=useSpring(0);
+ const{scrollYProgress}=useScroll({target:root,offset:['start end','end start']});const scroll=useTransform(scrollYProgress,[0,1],[-25,75]);
+ const angle=useTransform(()=>reduced?90:ambient.get()+manual.get()+scroll.get()+mx.get()*16),rx=useTransform(my,v=>reduced?0:-v*7),ry=useTransform(mx,v=>reduced?0:v*9);
+ useEffect(()=>{const ro=new ResizeObserver(([e])=>setSize(Math.min(e.contentRect.width/580,1.15)));if(stage.current)ro.observe(stage.current);const change=()=>setVisible(!document.hidden);document.addEventListener('visibilitychange',change);return()=>{ro.disconnect();document.removeEventListener('visibilitychange',change)}},[]);
+ const step=(dir:number)=>{setIndex(v=>(v+dir+5)%5);manual.set(manual.get()-dir*72);setPaused(true)};
+ const open=(i:number)=>{if(dragged.current){dragged.current=false;return}setIndex(i);onOpen(i)};
+ return <div ref={root} className="ecosystem" role="region" aria-label={t(p('Explore our capabilities','Jelajahi kapabilitas kami'))} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Element))setFocus(false)}} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
+ <Clock angle={ambient} running={!paused&&!hover&&!focus&&!blocked&&!reduced&&visible&&inView}/>
+ <div className="eco-stage" ref={stage} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true)}} onPointerLeave={()=>{setHover(false);mx.set(0);my.set(0)}} onPointerMove={e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();mx.set((e.clientX-r.left)/r.width*2-1);my.set((e.clientY-r.top)/r.height*2-1)}} onPointerDown={e=>{start.current=[e.clientX,e.clientY];dragged.current=false}} onPointerUp={e=>{if(start.current){const dx=e.clientX-start.current[0],dy=e.clientY-start.current[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dragged.current=true;step(dx<0?1:-1)}start.current=null}}} onPointerCancel={()=>start.current=null}>
+ <div className="eco-scaler" style={{transform:`translate(-50%,-50%) scale(${size})`}}><motion.div className="eco-world" style={{rotateX:rx,rotateY:ry}}>
+ <svg className="eco-lines" viewBox="0 0 580 490" aria-hidden="true"><ellipse cx="290" cy="245" rx="182" ry="135" fill="none" stroke="#315efa" strokeDasharray="2 7" opacity=".3"/></svg>
+ <motion.div className="eco-arc" style={{rotate:angle}} aria-hidden="true"/><span className="eco-center" aria-hidden="true">DACA<br/>LABS</span>
+ {services.map((_,i)=><Node key={i} i={i} angle={angle} lang={lang} open={()=>open(i)}/>)}</motion.div></div></div>
+ <div className="eco-caption"><div className="eco-label"><span>{t(p('ONE CONNECTED ECOSYSTEM.','SATU EKOSISTEM TERHUBUNG.'))}</span><span>0{index+1} / 05</span></div><p>{t(services[index].desc)}</p><div className="eco-controls"><button className="eco-detail" onClick={()=>onOpen(index)}>{t(p('Discover this service','Jelajahi layanan ini'))}<ArrowUpRight size={16}/></button><div><button aria-label={t(p('Previous service','Layanan sebelumnya'))} onClick={()=>step(-1)}><ArrowLeft size={18}/></button><button aria-label={t(paused?p('Resume automatic rotation','Lanjutkan rotasi otomatis'):p('Pause automatic rotation','Jeda rotasi otomatis'))} aria-pressed={paused} disabled={!!reduced} onClick={()=>setPaused(v=>!v)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button><button aria-label={t(p('Next service','Layanan berikutnya'))} onClick={()=>step(1)}><ArrowRight size={18}/></button></div></div><small>{t(p('Move, scroll, or swipe to explore. Select a service.','Gerakkan kursor, scroll, atau geser. Pilih layanan.'))}</small></div></div>
+}

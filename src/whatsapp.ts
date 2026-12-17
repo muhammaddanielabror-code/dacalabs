@@ -1,0 +1,2 @@
+import{ui,p,services,type Lang,type Pair}from'./content';
+export function whatsappUrl(lang:Lang,values:string[]){const t=(v:Pair)=>v[lang==='en'?0:1];const labels=t(ui.fields).split('|');const message=t(p('Hello DACA Labs,\n\nI would like to discuss a project.','Halo DACA Labs,\n\nSaya ingin berkonsultasi mengenai proyek.'))+'\n\n'+values.map((v,i)=>labels[i]+': '+v).join('\n')+'\n\n'+t(p('Please contact me to discuss the next steps.','Mohon hubungi saya untuk diskusi lebih lanjut.'));return 'https://wa.me/6285143405661?text='+encodeURIComponent(message)}
