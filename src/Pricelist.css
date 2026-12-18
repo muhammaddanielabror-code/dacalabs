@@ -1,0 +1,14 @@
+.pricing{scroll-margin-top:104px}
+.pricing-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.15rem}
+.pricing-filters button{font:inherit;font-size:.875rem;font-weight:600;line-height:1.2;min-height:44px;padding:.65rem .95rem;background:transparent;color:inherit;border:1px solid var(--line);border-radius:2rem;cursor:pointer}
+.pricing-filters button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
+.pricing-filters button:focus-visible,.pricing-action a:focus-visible{outline:2px solid #315efa;outline-offset:3px}
+.pricing-intro,.pricing-note{font-size:1rem;line-height:1.5;margin:.85rem 0;color:#494949}
+.pricing-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pricing-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(10.5rem,auto);gap:1.25rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.pricing-list h3{margin:0 0 .25rem;font-family:Inter,sans-serif;font-size:1.075rem;font-weight:650}
+.pricing-list p{margin:0;font-size:1rem;line-height:1.5;color:#494949}
+.pricing-action{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;text-align:right}
+.pricing-action strong{font-size:1.05rem;font-weight:700}
+.pricing-action a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:650;text-underline-offset:3px;text-decoration:underline}
+@media(max-width:630px){.pricing{scroll-margin-top:82px}.pricing-list li{grid-template-columns:minmax(0,1fr);gap:.55rem;padding:1rem 0}.pricing-action{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:.25rem 1rem}}
