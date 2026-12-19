@@ -37,3 +37,10 @@ header{height:94px;background:rgba(250,250,248,.95);border-bottom-color:transpar
 .benefit-track>.benefit-card.reveal{opacity:1;transform:none}
 
 .contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1.5rem}.contact-actions .text-link{min-height:44px;color:inherit;text-decoration:underline;text-underline-offset:4px}
+
+/* Align the homepage contact actions with the centered heading on phones. */
+@media (max-width:630px){
+  .contact .contact-actions{flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;margin-top:1.5rem;text-align:center}
+  .contact .contact-actions>.button{margin-top:0;max-width:100%;justify-content:center}
+  .contact .contact-actions>.text-link{justify-content:center}
+}
