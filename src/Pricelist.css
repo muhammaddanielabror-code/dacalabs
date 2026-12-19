@@ -79,3 +79,5 @@
 .pricing-more>.pricing-list{margin-top:1rem}
 @media(max-width:630px){.pricing-more summary{width:100%}}
 .pricing-currency-note{font-size:.83rem;line-height:1.45;margin-top:1rem;color:#565656}
+#deployment{scroll-margin-top:18px}
+#deployment>.pricing-group-head h2{line-height:1.12}

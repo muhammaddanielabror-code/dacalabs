@@ -9,7 +9,7 @@ type Offer = {name:Pair; detail:Pair; price:Pair};
 const offer=(name:Pair,detail:Pair,en:string,id=en):Offer=>({name,detail,price:p(en,id)});
 const custom=p('Request a quote','Minta penawaran');
 const groups = [
-  {id:'deployment', title:p('Deployment','Deployment'), intro:p('Websites, POS systems, mobile apps and store releases.','Pembuatan website, POS kasir, aplikasi, dan rilis ke toko aplikasi.'), offers:[
+  {id:'deployment', title:p('Deployment','Deployment'), intro:p('Build or launch a business website, POS, or mobile app. If your app is ready, we can also help submit it to Google Play or the App Store.','Butuh website, POS kasir, atau aplikasi untuk bisnismu? Kami bisa bantu membuat dan menayangkannya. Kalau aplikasimu sudah siap, kami juga bisa membantu pengajuan ke Play Store atau App Store.'), offers:[
     offer(p('Business landing page','Landing Page Bisnis'),p('One responsive page with a WhatsApp or inquiry CTA.','Satu halaman responsif dengan tombol WhatsApp atau formulir.'),usd(3_500_000),'Rp3,5 juta'),
     offer(p('Company website','Website Perusahaan'),p('Up to five custom pages for your company, services and work.','Hingga lima halaman kustom untuk profil, layanan, dan portofolio.'),'From '+usd(7_500_000),'Mulai Rp7,5 juta'),
     offer(p('Cinematic 3D website','Website Sinematik 3D'),p('Scroll-driven animation with a lightweight mobile version. More complex projects can reach '+usd(50_000_000)+', depending on the pages, scenes and 3D assets.','Animasi 3D mengikuti gulir, dengan versi ringan untuk HP. Proyek yang lebih kompleks bisa mencapai Rp50 juta, tergantung halaman, adegan, dan aset 3D.'),'From '+usd(9_000_000),'Mulai Rp9 juta'),
@@ -122,7 +122,7 @@ export default function Pricelist(){
         <ol>{groups.map((g,i)=><li key={g.id}><a href={'#'+g.id}><span className="mono">{'0'+(i+1)}</span><span><strong>{t(g.title)}</strong><small>{t(chooser[i])}</small></span><ArrowUpRight size={18} aria-hidden="true"/></a></li>)}</ol>
       </nav>
       {groups.map((g,i)=><section id={g.id} key={g.id} className="pricing-group" aria-labelledby={'heading-'+g.id}>
-        <div className="pricing-group-head"><span className="eyebrow">{'0'+(i+1)} / {t(p('SERVICES','LAYANAN'))}</span><div><h2 id={'heading-'+g.id}>{t(g.title)}</h2><p>{t(g.intro)}</p></div></div>
+        <div className="pricing-group-head"><span className="eyebrow">{'0'+(i+1)} / {g.id==='deployment'?'DEPLOYMENT':t(p('SERVICES','LAYANAN'))}</span><div><h2 id={'heading-'+g.id}>{t(g.title)}</h2><p>{t(g.intro)}</p></div></div>
         {g.id==='deployment'?<>
           {renderOffers(g,0,4)}
           <details className="pricing-more">
