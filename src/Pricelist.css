@@ -78,3 +78,4 @@
 .pricing-more[open] summary svg{transform:rotate(180deg)}
 .pricing-more>.pricing-list{margin-top:1rem}
 @media(max-width:630px){.pricing-more summary{width:100%}}
+.pricing-currency-note{font-size:.83rem;line-height:1.45;margin-top:1rem;color:#565656}
