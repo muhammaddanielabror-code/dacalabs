@@ -94,3 +94,6 @@
 .deployment-group-head h2{display:block;margin:0;padding:0}
 .deployment-group-head p{margin:.55rem 0 0}
 @media(max-width:630px){#deployment .pricing-more>.pricing-list>li:last-child:nth-child(odd){grid-column:1/-1}}
+.pricing-work-example{margin-top:.65rem;padding-top:.6rem;border-top:1px solid var(--line)}
+.pricing-work-example .eyebrow{color:#2444c5;font-size:9px;margin-bottom:.25rem}
+.pricing-work-example a{display:inline-flex;align-items:center;gap:.33rem;min-height:44px;color:#2444c5;text-decoration:underline;text-underline-offset:3px;font-size:.84rem;font-weight:650;max-width:100%;overflow-wrap:anywhere}

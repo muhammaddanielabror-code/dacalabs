@@ -112,7 +112,7 @@ export default function Pricelist(){
               <h3>{t(o.name)}</h3>
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
-              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='Company website'&&<div className="pricing-work-example"><span className="eyebrow">{t(p('PORTFOLIO EXAMPLE','CONTOH PORTOFOLIO'))}</span><p>{t(p('Gerbang Usaha: business website and partnership catalog.','Gerbang Usaha: website perusahaan dan katalog kemitraan.'))}</p><a href="https://gerbangusaha.id/" target="_blank" rel="noopener noreferrer">gerbangusaha.id<ArrowUpRight size={14} aria-hidden="true"/></a></div>}</details>
               <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
             </div>
           </li>;
