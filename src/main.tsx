@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';import{createRoot}from'react-dom/client';import{ArrowUpRight,Plus,X,Menu,ChevronDown}from'lucide-react';import{services,categories,categoryIntro,projects,challenges,steps,ui,p,type Pair,type Lang}from'./content';import './style.css';import ServiceCards from './ServiceCards';import CapabilityOrbit from './CapabilityOrbit';import{consultationUrl,whatsappUrl}from'./whatsapp';const ids=['capabilities','work','approach','credentials'];
 const heroLines:Record<Lang,string[]> = {
-  id:[ui.hero[1],'Jawab chat pelanggan 24 jam.','Rapikan laporan usahamu.','Buat website yang siap jual.'],
-  en:[ui.hero[0],'Answer customer chats 24/7.','Keep business reports organized.','Build a website ready to sell.'],
+  id:[ui.hero[1],'Jawab chat pelanggan 24 jam.','Rapikan laporan usahamu.','Buat website yang bikin brand diingat.'],
+  en:[ui.hero[0],'Answer customer chats 24/7.','Keep business reports organized.','Build a website people remember.'],
 };
 function HeroHeadline({lang}:{lang:Lang}){
   const lines=heroLines[lang];
