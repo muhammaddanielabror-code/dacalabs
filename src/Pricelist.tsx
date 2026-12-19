@@ -150,6 +150,7 @@ export default function Pricelist(){
               <span className="eyebrow">{t(p('EXAMPLE FROM OUR FOUNDER’S WORK','CONTOH PENGALAMAN FOUNDER'))}</span>
               <h4 id="seo-example-title">{t(p('BarberSmart: making franchise information easier to find','BarberSmart: informasi kemitraan lebih mudah ditemukan'))}</h4>
               <p>{t(p('Our founder helped with the official website and franchise materials for BarberSmart, and worked on improving how people looking for a barbershop franchise could find that information. Rankings and mentions can vary; we don’t guarantee a position.','Founder kami membantu website resmi dan materi kemitraan BarberSmart, serta mengupayakan agar informasinya lebih mudah ditemukan oleh orang yang mencari franchise barbershop. Posisi hasil pencarian bisa berubah dan tidak dijamin.'))}</p>
+              <p>{t(p('In one ChatGPT answer we reviewed, BarberSmart appeared first in a list of barbershop franchise options in Indonesia. This is one observed answer, not a permanent ranking or a Google result.','Dalam satu jawaban ChatGPT yang kami tinjau, BarberSmart muncul di urutan pertama daftar pilihan waralaba barbershop di Indonesia. Ini satu contoh jawaban, bukan peringkat tetap atau hasil pencarian Google.'))}</p>
               <a href="https://www.barbersmart.id/" target="_blank" rel="noopener noreferrer">{t(p('View the BarberSmart website','Lihat website BarberSmart'))}<ArrowUpRight size={15} aria-hidden="true"/></a>
             </aside>
           </div>
