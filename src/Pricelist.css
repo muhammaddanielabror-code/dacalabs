@@ -97,3 +97,9 @@
 .pricing-work-example{margin-top:.65rem;padding-top:.6rem;border-top:1px solid var(--line)}
 .pricing-work-example .eyebrow{color:#2444c5;font-size:9px;margin-bottom:.25rem}
 .pricing-work-example a{display:inline-flex;align-items:center;gap:.33rem;min-height:44px;color:#2444c5;text-decoration:underline;text-underline-offset:3px;font-size:.84rem;font-weight:650;max-width:100%;overflow-wrap:anywhere}
+
+/* Give three-card groups a full second row when there is room for only two columns. */
+@media (min-width:321px) and (max-width:850px){
+  .pricing-list:has(>li:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pricing-list>li:nth-child(3):last-child{grid-column:1/-1}
+}
