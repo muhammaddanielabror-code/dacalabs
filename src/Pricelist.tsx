@@ -18,7 +18,7 @@ const groups = [
     {name:p('Custom POS development','Pembuatan POS Kasir Kustom'),detail:p('A cashier system tailored to outlets, inventory, reporting and integrations.','Sistem kasir sesuai kebutuhan outlet, stok, laporan, dan integrasi.'),price:custom},
     {name:p('Mobile app development','Pembuatan Aplikasi Mobile'),detail:p('Android or iOS development based on the features and integrations you need.','Pembuatan aplikasi Android atau iOS sesuai fitur dan integrasi yang dibutuhkan.'),price:custom},
     offer(p('Google Play release','Rilis Google Play Store'),p('Submission assistance for one ready-to-submit Android app.','Jasa pengajuan satu aplikasi Android yang sudah siap rilis.'),usd(4_000_000)+' / app','Rp4 juta / aplikasi'),
-    offer(p('App Store release','Rilis Apple App Store'),p('Submission assistance for one ready-to-submit iOS app.','Jasa pengajuan satu aplikasi iOS yang sudah siap rilis.'),usd(6_000_000)+' / app','Rp6 juta / aplikasi'),
+    offer(p('App Store release','Rilis Apple App Store'),p('We help submit one ready-to-release iOS app through your Apple Developer account. App development and developer account fees are separate. Apple decides approval and timing.','Kami bantu ajukan satu aplikasi iOS yang sudah siap rilis lewat akun Apple Developer milikmu. Pembuatan aplikasi dan biaya akun developer terpisah. Keputusan dan waktu peninjauan ditentukan Apple.'),usd(6_000_000)+' / app','Rp6 juta / aplikasi'),
   ],note:p('Store release fees cover DACA Labs’ submission service, not app development or developer account fees. Final approval and timing are set by Google or Apple.','Harga rilis adalah jasa pengajuan oleh DACA Labs, bukan biaya pembuatan aplikasi atau akun developer. Keputusan dan waktu persetujuan ditentukan Google atau Apple.')},
   {id:'ai',title:p('Chatbots & AI Agents','Chatbot & AI Agent'),intro:p('Answer recurring questions and automate routine work.','Jawab pertanyaan pelanggan dan otomatisasi pekerjaan berulang.'),offers:[
     offer(p('WhatsApp Chatbot Starter','Chatbot WhatsApp Starter'),p('One WhatsApp number, brand voice setup, basic FAQs and one revision. One-time setup; customers buy AI tokens separately based on usage.','Satu nomor WhatsApp, pengaturan gaya bicara sesuai brand, FAQ dasar, dan satu revisi. Biaya setup sekali bayar; token AI diisi sendiri oleh pelanggan sesuai pemakaian.'),usd(999_000)+' one-time','Rp999.000 sekali bayar'),
@@ -44,6 +44,7 @@ const groups = [
   ],repair:{name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom}},
 ];
 const highlights:Record<string,Pair> = {
+  'App Store release':p('Already have an iPhone app? We help submit it for Apple’s review.','Aplikasi iPhone sudah siap? Kami bantu ajukan untuk ditinjau Apple.'),
   'Business Visibility Check: Google & ChatGPT':p('One website, 10 buyer questions, two page recommendations, and a prioritized report.','1 website, 10 pertanyaan pelanggan, saran untuk 2 halaman, dan laporan prioritas.'),
   'Ongoing SEO for Google & AI Search':p('Agreed improvements for one website, up to two page updates monthly, and a monthly report.','Perbaikan untuk 1 website, hingga 2 pembaruan halaman per bulan, dan laporan bulanan.'),
 };
@@ -106,7 +107,7 @@ export default function Pricelist(){
           const starter=o.name[0]==='WhatsApp Chatbot Starter';
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
-            <PriceArtwork group={g.id} index={j+1}/>
+            <PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
               <h3>{t(o.name)}</h3>

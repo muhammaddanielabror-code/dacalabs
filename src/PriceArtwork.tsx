@@ -8,9 +8,10 @@ const scenes = {
   security: <><path d="M130 19c16 11 30 13 42 14v22c0 20-15 36-42 49-27-13-42-29-42-49V33c12-1 26-3 42-14Z"/><rect x="115" y="58" width="30" height="22" rx="3"/><path d="M121 58v-6a9 9 0 0 1 18 0v6m-9 8v6M70 41h10m-13 18h13m-10 18h10m100-36h10m-10 18h13m-13 18h10"/></>,
 };
 
-export function PriceArtwork({group,index}:{group:string;index:number}) {
+export function PriceArtwork({group,index,storeLogo}:{group:string;index:number;storeLogo?:'apple-app-store'|'google-play'}) {
   return <div className={'pricing-art pricing-art-'+group} aria-hidden="true">
-    <svg viewBox="0 0 260 116" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" focusable="false">{scenes[group as keyof typeof scenes]}</svg>
+    {storeLogo?<img src={'/assets/'+storeLogo+'.jpg'} width="736" height="736" alt="" loading="lazy" style={{width:'clamp(48px, 10vw, 76px)',height:'auto',aspectRatio:'1',objectFit:'contain',borderRadius:'20%'}}/>:
+    <svg viewBox="0 0 260 116" fill="none" stroke="currentColor" strokeWidth="1.6" vectorEffect="non-scaling-stroke" focusable="false">{scenes[group as keyof typeof scenes]}</svg>}
     <span className="pricing-art-number mono">{String(index).padStart(2,'0')}</span>
     <span className="pricing-art-brand mono">DACA / LABS</span>
   </div>;
