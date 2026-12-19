@@ -34,12 +34,11 @@ const groups = [
     offer(p('Manage Meta Ads','Kelola Iklan Facebook & Instagram (Meta Ads)'),p('One Meta ad account, campaign setup, weekly optimization, up to two static ad variations using your existing assets, and reporting on tracked WhatsApp conversations. Ad spend and new photo or video production are separate.','Satu akun iklan Meta, setup kampanye, optimasi mingguan, hingga dua variasi iklan statis dari aset yang kamu punya, dan laporan percakapan WhatsApp yang tercatat. Saldo iklan serta produksi foto atau video baru terpisah.'),'From Rp4 million / month','Mulai Rp4 juta / bulan'),
     offer(p('Manage Google Ads','Kelola Google Ads'),p('Campaign management and reporting for Google Ads.','Pengelolaan kampanye dan laporan untuk Google Ads.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
   ]},
-  {id:'security',title:p('Web & API Security','Keamanan Web & API'),intro:p('Prioritize risks before deciding what to fix. Work takes place only on agreed systems with written authorization.','Ketahui risiko mana yang perlu ditangani lebih dulu. Pemeriksaan hanya dilakukan pada sistem yang disepakati dengan izin tertulis.'),offers:[
+  {id:'security',title:p('Web & API Security','Keamanan Web & API'),intro:p('Choose the check that fits your website or system. You do not need to start with the first option. We work only on agreed systems with written authorization.','Pilih pemeriksaan yang sesuai dengan website atau sistemmu. Tidak harus mulai dari pilihan pertama. Kami hanya memeriksa sistem yang disepakati dan sudah mendapat izin tertulis.'),offers:[
     offer(p('Website Security Check','Cek Keamanan Website'),p('A configuration review for a simple business website, plus a short report of recommended improvements. Implementation is separate.','Pemeriksaan konfigurasi untuk satu website profil sederhana, dengan laporan singkat dan saran perbaikan. Pelaksanaan perbaikan terpisah.'),'Rp3–5 million','Rp3–5 juta'),
     offer(p('Web & API Security Assessment','Asesmen Keamanan Web & API'),p('For one small website or one API in the agreed scope. Includes manual review, a prioritized risk report and a findings walkthrough. Code fixes are not included.','Untuk satu website kecil atau satu API sesuai cakupan. Termasuk peninjauan manual, laporan risiko menurut prioritas, dan sesi penjelasan. Tidak termasuk perbaikan kode.'),'From Rp9 million','Mulai Rp9 juta'),
     offer(p('Business Application Security Assessment','Asesmen Keamanan Aplikasi Bisnis'),p('For business systems with several user roles, key workflows or integrations. The range is indicative; larger or more complex systems are quoted separately.','Untuk sistem bisnis dengan beberapa jenis pengguna, alur penting, atau integrasi. Rentang ini indikatif; sistem lebih besar atau kompleks diberi penawaran khusus.'),'Rp15–35 million estimated','Estimasi Rp15–35 juta'),
-    {name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom},
-  ]},
+  ],repair:{name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom}},
 ];
 const benefits:Record<string,Pair[]> = {
   deployment:[
@@ -72,7 +71,6 @@ const benefits:Record<string,Pair[]> = {
     p('Know which basic changes to make first without buying a full assessment.','Tahu konfigurasi dasar mana yang perlu dibenahi dulu tanpa membeli asesmen menyeluruh.'),
     p('Give your team a prioritized list so they know what to address first and why.','Timmu mendapat urutan perbaikan yang jelas, lengkap dengan alasan setiap risiko perlu ditangani.'),
     p('Make it easier to decide which business risks to prioritize when systems connect.','Lebih mudah menentukan risiko mana yang diprioritaskan ketika beberapa sistem saling terhubung.'),
-    p('Turn agreed recommendations into concrete improvements.','Ubah rekomendasi yang disepakati menjadi perbaikan nyata.'),
   ],
 };
 const chooser = [
@@ -123,6 +121,10 @@ export default function Pricelist(){
           </li>;
         })}</ul>
         {g.note&&<p className="pricing-note">{t(g.note)}</p>}
+        {g.repair&&<aside className="pricing-repair" aria-labelledby="pricing-repair-title">
+          <div><span className="eyebrow">{t(p('SEPARATE SERVICE','JASA TERPISAH'))}</span><h3 id="pricing-repair-title">{t(p('Already have a report and need help fixing it?','Sudah punya laporan dan butuh bantuan perbaikan?'))}</h3><p>{t(p('Website Security Hardening helps address agreed configuration issues. Send us a summary of the work you need so we can confirm the scope and quote.','Penguatan Keamanan Website membantu membenahi konfigurasi yang disepakati. Ceritakan singkat apa yang perlu diperbaiki; kami cek cakupan dan beri penawaran.'))}</p></div>
+          <div className="pricing-repair-action"><strong>{t(g.repair.price)}</strong><a className="button" href={href(g.repair.name)} target="_blank" rel="noopener noreferrer">{t(p('Discuss fixes via WhatsApp','Diskusikan perbaikan via WhatsApp'))}<ArrowUpRight size={14} aria-hidden="true"/></a></div>
+        </aside>}
       </section>)}
       <section className="pricing-questions" aria-labelledby="pricing-faq"><h2 id="pricing-faq">{t(p('Before you decide','Sebelum kamu memilih'))}</h2><div>{questions.map(([q,a])=><details key={q[0]}><summary>{t(q)}</summary><p>{t(a)}</p></details>)}</div></section>
       <section className="pricing-contact" aria-labelledby="pricing-contact-title"><span className="eyebrow">DACA LABS / WHATSAPP</span><div><h2 id="pricing-contact-title">{t(p('Not sure which service fits?','Belum yakin pilih yang mana?'))}</h2><p>{t(p('Tell us what is slowing you down. We’ll help narrow the options before you request a quote.','Ceritakan kendalamu. Kami bantu pilih layanan yang relevan sebelum kamu minta penawaran.'))}</p><a className="button light" href={href()} target="_blank" rel="noopener noreferrer">{t(p('Discuss on WhatsApp','Diskusi via WhatsApp'))}<ArrowUpRight size={18} aria-hidden="true"/></a><div className="pricing-contact-direct"><a href="https://wa.me/6285143405661" target="_blank" rel="noopener noreferrer">WhatsApp: +62 851-4340-5661</a><a href="mailto:admin@dacalabs.online">Email: admin@dacalabs.online</a></div></div></section>

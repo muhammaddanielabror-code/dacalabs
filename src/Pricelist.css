@@ -64,3 +64,7 @@
 @media(max-width:320px){.pricing-list{grid-template-columns:1fr}}
 .pricing-card-featured{border-color:#315efa;box-shadow:inset 0 -3px #315efa}
 .pricing-card-featured .pricing-card-tag{align-self:flex-start;background:#2444c5;color:#fff;padding:.2rem .45rem}
+.pricing-repair{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center;margin-top:clamp(16px,3vw,36px);padding:clamp(16px,3vw,30px);border:1px solid var(--line);background:#fff}
+.pricing-repair h3{font-size:clamp(1.15rem,2vw,1.5rem);font-weight:650;line-height:1.3;margin:.3rem 0}.pricing-repair p{max-width:40rem}
+.pricing-repair-action{display:grid;gap:.45rem;justify-items:start}.pricing-repair-action .button{gap:.6rem}
+@media(max-width:630px){.pricing-repair{grid-template-columns:1fr}}
