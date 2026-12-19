@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';import{createRoot}from'react-dom/client';import{ArrowUpRight,Plus,X,Menu,ChevronDown}from'lucide-react';import{services,categories,categoryIntro,projects,challenges,steps,ui,p,type Pair,type Lang}from'./content';import './style.css';import ServiceCards from './ServiceCards';import CapabilityOrbit from './CapabilityOrbit';import{consultationUrl,whatsappUrl}from'./whatsapp';const ids=['capabilities','work','approach','credentials'];
 const heroLines:Record<Lang,string[]> = {
-  id:[ui.hero[1],'Balas chat pelanggan lebih cepat.','Buat website yang siap jual.'],
-  en:[ui.hero[0],'Reply to customers faster.','Build a website ready to sell.'],
+  id:[ui.hero[1],'Bantu jawab chat 24 jam.','Rapikan laporan usahamu.','Buat website yang siap jual.'],
+  en:[ui.hero[0],'Help answer chats around the clock.','Keep business reports organized.','Build a website ready to sell.'],
 };
 function HeroHeadline({lang}:{lang:Lang}){
   const lines=heroLines[lang];
@@ -9,7 +9,7 @@ function HeroHeadline({lang}:{lang:Lang}){
   useEffect(()=>{
     const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
     let timer:number|undefined, stage=0, count=lines[0].length;
-    const sequence=[0,1,2,0];
+    const sequence=[0,1,2,3,0];
     function step(){
       const next=lines[sequence[stage]];
       if(count<next.length){
