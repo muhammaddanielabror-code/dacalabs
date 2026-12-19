@@ -1,4 +1,5 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
+import {ArrowUpRight,ArrowLeft,ArrowDown} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
 
@@ -18,38 +19,101 @@ const groups = [
     offer(p('App Store release','Rilis Apple App Store'),p('Submission assistance for one ready-to-submit iOS app.','Jasa pengajuan satu aplikasi iOS yang sudah siap rilis.'),'Rp6 million / app','Rp6 juta / aplikasi'),
   ],note:p('Store release fees cover DACA Labs’ submission service, not app development or developer account fees. Final approval and timing are set by Google or Apple.','Harga rilis adalah jasa pengajuan oleh DACA Labs, bukan biaya pembuatan aplikasi atau akun developer. Keputusan dan waktu persetujuan ditentukan Google atau Apple.')},
   {id:'ai',title:p('Chatbot & AI Agency','Chatbot & AI Agency'),intro:p('Answer recurring questions and automate routine work.','Jawab pertanyaan pelanggan dan otomatisasi pekerjaan berulang.'),offers:[
+    offer(p('WhatsApp Chatbot Starter','Chatbot WhatsApp Starter'),p('One WhatsApp number, brand voice setup, basic FAQs and one revision. One-time setup; customers buy AI tokens separately based on usage.','Satu nomor WhatsApp, pengaturan gaya bicara sesuai brand, FAQ dasar, dan satu revisi. Biaya setup sekali bayar; token AI diisi sendiri oleh pelanggan sesuai pemakaian.'),'Rp999,000 one-time','Rp999.000 sekali bayar'),
     offer(p('WhatsApp chatbot pilot','Pilot Chatbot WhatsApp'),p('One number and one workflow: FAQs, lead capture and handoff to an admin. Platform and usage fees are separate.','Satu nomor dan satu alur: FAQ, pencatatan prospek, dan pengalihan ke admin. Biaya platform dan pemakaian terpisah.'),'Rp3.5 million','Rp3,5 juta'),
     offer(p('Workflow automation','Otomasi Bisnis'),p('One workflow connecting up to two apps with existing integrations.','Satu alur yang menghubungkan maksimal dua aplikasi dengan integrasi yang sudah tersedia.'),'From Rp4.5 million','Mulai Rp4,5 juta'),
     {name:p('Custom AI agent','AI Agent Kustom'),detail:p('An agent connected to your systems and business rules.','Agen AI yang terhubung ke sistem dan aturan bisnis kamu.'),price:custom},
   ]},
   {id:'social',title:p('Social Media','Kelola Sosmed'),intro:p('Organic content management, separate from paid ads.','Pengelolaan konten organik, terpisah dari iklan berbayar.'),offers:[
-    offer(p('Instagram management','Kelola Instagram'),p('One account, eight posts per month, captions, publishing and reporting. No on-site shooting.','Satu akun, delapan konten per bulan, caption, publikasi, dan laporan. Tidak termasuk shooting.'),'Rp3.5 million / month','Rp3,5 juta / bulan'),
+    offer(p('Social Media Starter','Social Media Starter'),p('One Instagram account, six organic posts per month, captions, scheduling and monthly reporting. No ad management.','Satu akun Instagram, enam konten organik per bulan, caption, penjadwalan, dan laporan bulanan. Tidak termasuk pengelolaan iklan.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
   ]},
-  {id:'ads',title:p('Advertising','Advertising'),intro:p('Choose Google Ads or Meta Ads. Ad spend is paid separately.','Pilih Google Ads atau Meta Ads. Saldo iklan dibayar terpisah.'),offers:[
+  {id:'ads',title:p('Advertising','Advertising'),intro:p('Choose a content and ads package or standalone campaign management. Ad spend is paid separately.','Pilih paket konten + iklan atau pengelolaan iklan saja. Saldo iklan dibayar terpisah.'),offers:[
+    offer(p('Social + Ads Growth','Social + Ads Growth'),p('One Instagram account, eight organic posts, two ad concepts with four variations in total, Meta Ads management, weekly optimization, and reports on tracked WhatsApp conversations. Ad spend, on-site shooting, talent and cinematic productions are separate.','Satu akun Instagram, delapan konten organik, dua konsep iklan dengan total empat variasi, pengelolaan Meta Ads, optimasi mingguan, dan laporan percakapan WhatsApp yang tercatat. Saldo iklan, shooting di lokasi, talent, dan produksi sinematik terpisah.'),'Rp8 million / month','Rp8 juta / bulan'),
+    offer(p('Full-Scale Digital Marketing','Full-Scale Digital Marketing'),p('Campaign strategy, twelve organic posts, up to six ad variations, management of up to two ad channels, and lead reporting where tracking is available. Final scope is agreed before work starts.','Strategi kampanye, dua belas konten organik, hingga enam variasi iklan, pengelolaan maksimal dua kanal iklan, serta laporan prospek dari kanal yang bisa dilacak. Cakupan akhir disepakati sebelum mulai.'),'From Rp15 million / month','Mulai Rp15 juta / bulan'),
     offer(p('Manage Meta Ads','Kelola Meta Ads'),p('Campaign management and reporting for Facebook and Instagram Ads.','Pengelolaan kampanye dan laporan untuk iklan Facebook dan Instagram.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
     offer(p('Manage Google Ads','Kelola Google Ads'),p('Campaign management and reporting for Google Ads.','Pengelolaan kampanye dan laporan untuk Google Ads.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
   ]},
-  {id:'security',title:p('Security','Security'),intro:p('Security work with documented scope and written authorization.','Pekerjaan keamanan dengan cakupan yang jelas dan izin tertulis.'),offers:[
-    {name:p('Website hardening','Penguatan Keamanan Website'),detail:p('Review and improve security settings on an agreed website.','Tinjau dan perkuat konfigurasi keamanan website sesuai cakupan.'),price:custom},
-    {name:p('Web & API security assessment','Asesmen Keamanan Web & API'),detail:p('An assessment and prioritized recommendations for agreed systems.','Asesmen dan rekomendasi perbaikan untuk sistem yang disepakati.'),price:custom},
+  {id:'security',title:p('Web & API Security','Keamanan Web & API'),intro:p('Prioritize risks before deciding what to fix. Work takes place only on agreed systems with written authorization.','Ketahui risiko mana yang perlu ditangani lebih dulu. Pemeriksaan hanya dilakukan pada sistem yang disepakati dengan izin tertulis.'),offers:[
+    offer(p('Website Security Check','Cek Keamanan Website'),p('A configuration review for a simple business website, plus a short report of recommended improvements. Implementation is separate.','Pemeriksaan konfigurasi untuk satu website profil sederhana, dengan laporan singkat dan saran perbaikan. Pelaksanaan perbaikan terpisah.'),'Rp3–5 million','Rp3–5 juta'),
+    offer(p('Web & API Security Assessment','Asesmen Keamanan Web & API'),p('For one small website or one API in the agreed scope. Includes manual review, a prioritized risk report and a findings walkthrough. Code fixes are not included.','Untuk satu website kecil atau satu API sesuai cakupan. Termasuk peninjauan manual, laporan risiko menurut prioritas, dan sesi penjelasan. Tidak termasuk perbaikan kode.'),'From Rp9 million','Mulai Rp9 juta'),
+    offer(p('Business Application Security Assessment','Asesmen Keamanan Aplikasi Bisnis'),p('For business systems with several user roles, key workflows or integrations. The range is indicative; larger or more complex systems are quoted separately.','Untuk sistem bisnis dengan beberapa jenis pengguna, alur penting, atau integrasi. Rentang ini indikatif; sistem lebih besar atau kompleks diberi penawaran khusus.'),'Rp15–35 million estimated','Estimasi Rp15–35 juta'),
+    {name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom},
   ]},
 ];
-export default function Pricelist({lang}:{lang:Lang}){
-  const [active,setActive]=useState('deployment');
+const benefits:Record<string,Pair[]> = {
+  deployment:[
+    p('Give one offer a clear path to inquiries.','Arahkan pengunjung dari satu penawaran langsung ke jalur tanya atau pemesanan.'),
+    p('Help customers see what you do, find your work, and contact you in one place.','Bantu calon pelanggan mengenal layanan, melihat portofolio, dan menemukan kontak di satu tempat.'),
+    p('Show a product or brand story through motion, with a lighter experience on phones.','Ceritakan produk atau brand dengan gerakan saat digulir, tanpa memaksakan tampilan berat di HP.'),
+    p('Get a finished website online under your own domain.','Tayangkan website yang sudah siap di domain bisnismu.'),
+    p('Start recording sales at one outlet with a ready-made system.','Mulai mencatat transaksi di satu outlet dengan sistem siap pakai.'),
+    p('Bring cashier records, stock, and outlet reports into one system.','Satukan catatan kasir, stok, dan laporan outlet dalam satu sistem.'),
+    p('Give customers or staff a dedicated mobile workflow.','Sediakan cara kerja khusus di HP untuk pelanggan atau tim.'),
+    p('Get help through the Google Play submission process.','Dapatkan bantuan mengurus pengajuan aplikasi ke Google Play.'),
+    p('Get help through the App Store submission process.','Dapatkan bantuan mengurus pengajuan aplikasi ke App Store.'),
+  ],
+  ai:[
+    p('Give customers a consistent first reply in your brand’s voice.','Berikan balasan awal yang konsisten dengan gaya bicara brand-mu.'),
+    p('Reduce repeated replies while letting staff handle conversations that need a person.','Kurangi balasan berulang; percakapan yang butuh manusia tetap bisa diambil alih admin.'),
+    p('Reduce double entry when information moves between apps.','Kurangi input ulang saat data berpindah antar aplikasi.'),
+    p('Offload a recurring task while keeping its rules tied to your business.','Alihkan tugas berulang ke agen AI yang mengikuti aturan bisnismu.'),
+  ],
+  social:[p('Keep Instagram active without planning and publishing every post yourself.','Jaga Instagram tetap aktif tanpa harus merencanakan dan menerbitkan semuanya sendiri.')],
+  ads:[
+    p('Publish regularly and test which ad messages bring people into chat.','Jaga konten tetap rutin sambil menguji materi iklan yang mendorong calon pelanggan untuk chat.'),
+    p('Coordinate content and campaigns across channels with one plan.','Jalankan konten dan kampanye lintas kanal dengan satu rencana.'),
+    p('Test which offers and creatives attract interest on Instagram and Facebook.','Ukur penawaran dan materi iklan mana yang paling menarik minat di Instagram dan Facebook.'),
+    p('Reach people already searching for a service or product like yours.','Jangkau orang yang sudah mencari produk atau jasa seperti milikmu.'),
+  ],
+  security:[
+    p('Know which basic changes to make first without buying a full assessment.','Tahu konfigurasi dasar mana yang perlu dibenahi dulu tanpa membeli asesmen menyeluruh.'),
+    p('Give your team a prioritized list so they know what to address first and why.','Timmu mendapat urutan perbaikan yang jelas, lengkap dengan alasan setiap risiko perlu ditangani.'),
+    p('Make it easier to decide which business risks to prioritize when systems connect.','Lebih mudah menentukan risiko mana yang diprioritaskan ketika beberapa sistem saling terhubung.'),
+    p('Turn agreed recommendations into concrete improvements.','Ubah rekomendasi yang disepakati menjadi perbaikan nyata.'),
+  ],
+};
+const chooser = [
+  p('Launch a site, POS or app','Tayangkan website, POS, atau aplikasi'),
+  p('Reply and work faster','Percepat balasan dan pekerjaan rutin'),
+  p('Publish consistently','Jaga konten tetap rutin'),
+  p('Reach potential customers','Jangkau calon pelanggan'),
+  p('Know what to fix first','Tahu risiko yang perlu dibenahi dulu'),
+];
+const questions=[
+  [p('What does “from” mean?','Apa arti harga “mulai dari”?'),p('It covers the smallest scope described. We agree on deliverables, exclusions and the final quote before starting.','Angka itu berlaku untuk cakupan terkecil yang tertulis. Hasil kerja, pengecualian, dan harga akhir disepakati sebelum mulai.')],
+  [p('Are platform fees included?','Apakah biaya platform sudah termasuk?'),p('Ad spend, developer accounts and third-party fees are separate where noted. Complex builds and security fixes are quoted separately.','Saldo iklan, akun developer, dan biaya pihak ketiga terpisah jika disebutkan. Pembuatan sistem kompleks dan perbaikan keamanan ditawarkan terpisah.')],
+  [p('What should I send first?','Apa yang perlu aku kirim dulu?'),p('Share what you want to improve, any existing setup, and your target timeline. No passwords or sensitive information in WhatsApp.','Cukup ceritakan apa yang ingin dibenahi, sistem yang sudah dipakai, dan target waktunya. Jangan kirim kata sandi atau data sensitif lewat WhatsApp.')],
+];
+export default function Pricelist(){
+  const [lang,setLang]=useState<Lang>('en');
+  useEffect(()=>{try{if(localStorage.getItem('daca-lang')==='id')setLang('id')}catch{}},[]);
+  useEffect(()=>{document.documentElement.lang=lang;document.title=lang==='id'?'Pricelist Layanan Digital, AI & Keamanan | DACA Labs':'Digital, AI & Security Pricelist | DACA Labs'},[lang]);
   const t=(v:Pair)=>v[lang==='en'?0:1];
-  const href=(name:Pair)=>'https://wa.me/6285143405661?text='+encodeURIComponent(t(p('Hello DACA Labs, I would like to ask about '+name[0]+'.','Halo DACA Labs, saya ingin tanya tentang '+name[1]+'.')));
-  return <section id="pricelist" className="section pricing" aria-labelledby="pricing-title">
-    <div className="section-head"><span className="eyebrow">DACA LABS</span><div><h2 id="pricing-title">Pricelist</h2><p>{t(p('Choose a service to see its price and what’s included.','Pilih layanan untuk melihat harga dan cakupannya.'))}</p></div></div>
-    <div className="pricing-filters" role="group" aria-label={t(p('Service categories','Kategori layanan'))}>
-      {groups.map(g=><button key={g.id} type="button" aria-pressed={active===g.id} aria-controls={'prices-'+g.id} onClick={()=>setActive(g.id)}>{t(g.title)}</button>)}
-    </div>
-    {groups.map(g=><div key={g.id} id={'prices-'+g.id} hidden={active!==g.id} className="pricing-panel">
-      <p className="pricing-intro">{t(g.intro)}</p>
-      <ul className="pricing-list">{g.offers.map(o=><li key={o.name[0]}>
-        <div><h3>{t(o.name)}</h3><p>{t(o.detail)}</p></div>
-        <div className="pricing-action"><strong>{t(o.price)}</strong><a href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p('Ask about '+o.name[0]+' on WhatsApp','Tanya '+o.name[1]+' lewat WhatsApp'))}>{t(p('Ask on WhatsApp','Tanya via WhatsApp'))}</a></div>
-      </li>)}</ul>
-      {g.note&&<p className="pricing-note">{t(g.note)}</p>}
-    </div>)}
-  </section>;
+  const changeLang=(l:Lang)=>{setLang(l);try{localStorage.setItem('daca-lang',l)}catch{}};
+  const href=(name?:Pair)=>'https://wa.me/6285143405661?text='+encodeURIComponent(name?t(p('Hello DACA Labs, I’d like to discuss '+name[0]+'.','Halo DACA Labs, saya ingin tanya tentang '+name[1]+'.')):t(p('Hello DACA Labs, I’d like help choosing a service.','Halo DACA Labs, saya ingin dibantu memilih layanan.')));
+  return <div className="pricing-page">
+    <a className="skip" href="#main">{t(p('Skip to content','Langsung ke konten'))}</a>
+    <header className="pricing-header"><a className="wordmark" href="/" aria-label="DACA Labs"><img src="/assets/logo.webp" alt=""/>DACA LABS<span>®</span></a><div className="header-actions"><div className="language" aria-label={t(p('Language','Bahasa'))}>{(['en','id'] as Lang[]).map(l=><button key={l} onClick={()=>changeLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div></div></header>
+    <main id="main" className="pricing-main">
+      <div className="pricing-hero">
+        <a className="pricing-back" href="/"><ArrowLeft size={16} aria-hidden="true"/>{t(p('Back to home','Kembali ke beranda'))}</a>
+        <div className="pricing-lead"><div><span className="eyebrow">DACA LABS / PRICELIST</span><h1>{t(p('Know what you’re paying for.','Tahu harganya. Paham manfaatnya.'))}</h1></div><div><p>{t(p('Find the service that solves your next business problem. See what’s included, what’s separate, and what to ask us before you commit.','Pilih layanan sesuai kebutuhan bisnismu. Lihat manfaat, cakupan, dan biaya terpisah sebelum memutuskan.'))}</p><a className="button" href="#choose">{t(p('Compare services','Bandingkan layanan'))}<ArrowDown size={17} aria-hidden="true"/></a></div></div>
+      </div>
+      <nav id="choose" className="pricing-chooser" aria-label={t(p('Service categories','Kategori layanan'))}>
+        <h2>{t(p('What do you need right now?','Apa yang ingin kamu bereskan?'))}</h2>
+        <ol>{groups.map((g,i)=><li key={g.id}><a href={'#'+g.id}><span className="mono">{'0'+(i+1)}</span><span><strong>{t(g.title)}</strong><small>{t(chooser[i])}</small></span><ArrowUpRight size={18} aria-hidden="true"/></a></li>)}</ol>
+      </nav>
+      {groups.map((g,i)=><section id={g.id} key={g.id} className="pricing-group" aria-labelledby={'heading-'+g.id}>
+        <div className="pricing-group-head"><span className="eyebrow">{'0'+(i+1)} / {t(p('SERVICES','LAYANAN'))}</span><div><h2 id={'heading-'+g.id}>{t(g.title)}</h2><p>{t(g.intro)}</p></div></div>
+        <ul className="pricing-list">{g.offers.map((o,j)=><li key={o.name[0]}>
+          <div><h3>{t(o.name)}</h3><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p><strong>{t(p('Included: ','Cakupan: '))}</strong>{t(o.detail)}</p></div>
+          <div className="pricing-action"><strong>{t(o.price)}</strong><a href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p('Ask about '+o.name[0]+' on WhatsApp','Tanya '+o.name[1]+' lewat WhatsApp'))}>{o.name[0]==='WhatsApp Chatbot Starter'?t(p('Order on WhatsApp','Pesan via WhatsApp')):t(p('Discuss Package','Diskusikan Paket'))}<ArrowUpRight size={15} aria-hidden="true"/></a></div>
+        </li>)}</ul>
+        {g.note&&<p className="pricing-note">{t(g.note)}</p>}
+      </section>)}
+      <section className="pricing-questions" aria-labelledby="pricing-faq"><h2 id="pricing-faq">{t(p('Before you decide','Sebelum kamu memilih'))}</h2><div>{questions.map(([q,a])=><details key={q[0]}><summary>{t(q)}</summary><p>{t(a)}</p></details>)}</div></section>
+      <section className="pricing-contact" aria-labelledby="pricing-contact-title"><span className="eyebrow">DACA LABS / WHATSAPP</span><div><h2 id="pricing-contact-title">{t(p('Not sure which service fits?','Belum yakin pilih yang mana?'))}</h2><p>{t(p('Tell us what is slowing you down. We’ll help narrow the options before you request a quote.','Ceritakan kendalamu. Kami bantu pilih layanan yang relevan sebelum kamu minta penawaran.'))}</p><a className="button light" href={href()} target="_blank" rel="noopener noreferrer">{t(p('Discuss on WhatsApp','Diskusi via WhatsApp'))}<ArrowUpRight size={18} aria-hidden="true"/></a><div className="pricing-contact-direct"><a href="https://wa.me/6285143405661" target="_blank" rel="noopener noreferrer">WhatsApp: +62 851-4340-5661</a><a href="mailto:admin@dacalabs.online">Email: admin@dacalabs.online</a></div></div></section>
+    </main>
+    <footer className="pricing-footer"><a href="/">DACA Labs</a><span>© DACA Labs. {t(p('All rights reserved.','Seluruh hak dilindungi.'))}</span></footer>
+  </div>;
 }

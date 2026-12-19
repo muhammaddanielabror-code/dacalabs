@@ -1,14 +1,48 @@
-.pricing{scroll-margin-top:104px}
-.pricing-filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1.15rem}
-.pricing-filters button{font:inherit;font-size:.875rem;font-weight:600;line-height:1.2;min-height:44px;padding:.65rem .95rem;background:transparent;color:inherit;border:1px solid var(--line);border-radius:2rem;cursor:pointer}
-.pricing-filters button[aria-pressed="true"]{background:#111;color:#fff;border-color:#111}
-.pricing-filters button:focus-visible,.pricing-action a:focus-visible{outline:2px solid #315efa;outline-offset:3px}
-.pricing-intro,.pricing-note{font-size:1rem;line-height:1.5;margin:.85rem 0;color:#494949}
+.pricing-header .language button{min-width:44px;min-height:44px;color:#565656}
+.pricing-header .language button[aria-pressed=true]{color:#111}
+.pricing-main{width:min(1320px,100%);margin-inline:auto;padding-inline:clamp(20px,5.5vw,82px)}
+.pricing-hero{padding:clamp(24px,4vw,52px) 0 clamp(40px,7vw,96px)}
+.pricing-back{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
+.pricing-lead{display:grid;grid-template-columns:1.65fr 1fr;align-items:end;gap:clamp(20px,5vw,70px);margin-top:clamp(15px,5vw,60px)}
+.pricing-lead .eyebrow,.pricing-group-head .eyebrow{color:#2444c5}
+.pricing-lead h1{font-size:clamp(3rem,6.6vw,6.4rem);line-height:.98;letter-spacing:-.065em;margin-top:.75rem;text-wrap:balance}
+.pricing-lead p,.pricing-contact p{margin:0 0 1.2rem;max-width:34rem}
+.pricing-chooser{display:block;margin-bottom:clamp(55px,9vw,115px)}
+.pricing-chooser h2{font-size:clamp(1.65rem,3vw,2.5rem);margin-bottom:1rem}
+.pricing-chooser ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;list-style:none;border:1px solid var(--line)}
+.pricing-chooser li+li{border-left:1px solid var(--line)}
+.pricing-chooser a{height:100%;min-height:115px;padding:1rem .85rem;display:grid;grid-template-columns:1fr auto;align-content:start;gap:.5rem;background:#fff}
+.pricing-chooser a:hover{background:#eef1ff;color:#2444c5}
+.pricing-chooser .mono{grid-column:1/-1;color:#2444c5}
+.pricing-chooser strong,.pricing-chooser small{display:block;line-height:1.35}
+.pricing-chooser small{color:#565656;margin-top:.28rem;font-size:.78rem}
+.pricing-group{margin-bottom:clamp(55px,9vw,115px)}
+.pricing-group-head{display:grid;grid-template-columns:1fr 3fr;gap:1rem;margin-bottom:1.45rem;align-items:start}
+.pricing-group-head .eyebrow{padding-top:.45rem}
+.pricing-group-head h2,.pricing-contact h2,.pricing-questions h2{font-size:clamp(2.1rem,4.6vw,4rem)}
+.pricing-group-head p{margin-top:.45rem;max-width:41rem}
 .pricing-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.pricing-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(10.5rem,auto);gap:1.25rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
-.pricing-list h3{margin:0 0 .25rem;font-family:Inter,sans-serif;font-size:1.075rem;font-weight:650}
-.pricing-list p{margin:0;font-size:1rem;line-height:1.5;color:#494949}
-.pricing-action{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;text-align:right}
-.pricing-action strong{font-size:1.05rem;font-weight:700}
-.pricing-action a{display:inline-flex;align-items:center;min-height:44px;font-size:.875rem;font-weight:650;text-underline-offset:3px;text-decoration:underline}
-@media(max-width:630px){.pricing{scroll-margin-top:82px}.pricing-list li{grid-template-columns:minmax(0,1fr);gap:.55rem;padding:1rem 0}.pricing-action{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:.25rem 1rem}}
+.pricing-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,auto);gap:1.25rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.pricing-list h3{margin:0 0 .35rem;font-size:clamp(1.12rem,2.1vw,1.45rem);font-weight:650;line-height:1.25}
+.pricing-list p,.pricing-note{font-size:.94rem;line-height:1.55;color:#484848;max-width:44rem}
+.pricing-list p+p{margin-top:.35rem}
+.pricing-list .pricing-benefit{color:#202020}
+.pricing-note{margin-top:1rem}
+.pricing-action{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem;text-align:right}
+.pricing-action strong{font-size:1.12rem;font-weight:700}
+.pricing-action a{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;color:#2444c5;font-size:.875rem;font-weight:650;text-underline-offset:4px;text-decoration:underline}
+.pricing-questions{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;margin-bottom:clamp(55px,9vw,115px)}
+.pricing-questions details{border-top:1px solid var(--line)}
+.pricing-questions details:last-child{border-bottom:1px solid var(--line)}
+.pricing-questions summary{min-height:48px;padding:.9rem 0;cursor:pointer;font-weight:600}
+.pricing-questions details>p{margin:0 0 1rem}
+.pricing-contact{display:grid;grid-template-columns:1fr 3fr;gap:1rem;padding:clamp(22px,5vw,60px);background:#111;color:#fff;margin:0 0 2.5rem}
+.pricing-contact h2{margin-bottom:.7rem}
+.pricing-contact p{color:#ddd}
+.pricing-contact .button:hover{background:#e0e7ff;color:#111}
+.pricing-page .pricing-footer{display:flex;justify-content:space-between;gap:.75rem;padding:1.2rem clamp(20px,5.5vw,82px);font-size:.82rem}
+@media(max-width:900px){.pricing-chooser ol{grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:0}.pricing-chooser li{border-bottom:1px solid var(--line)}.pricing-chooser li:nth-child(4){border-left:0}}
+@media(max-width:630px){.pricing-lead,.pricing-group-head,.pricing-questions,.pricing-contact{grid-template-columns:1fr;gap:.85rem}.pricing-chooser ol{grid-template-columns:1fr}.pricing-chooser li+li{border-left:0}.pricing-chooser a{min-height:58px;grid-template-columns:1.8rem 1fr auto;align-content:center;align-items:center}.pricing-chooser .mono{grid-column:auto}.pricing-list li{grid-template-columns:1fr;gap:.5rem;padding:1.1rem 0}.pricing-action{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center;text-align:left;gap:.15rem 1rem}.pricing-page .pricing-footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.pricing-page *{scroll-behavior:auto!important;transition:none!important}}
+.pricing-contact-direct{display:flex;flex-wrap:wrap;gap:0 1.4rem;margin-top:1rem;overflow-wrap:anywhere}
+.pricing-contact-direct a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:#f2f2f2;font-size:.9rem;max-width:100%}
