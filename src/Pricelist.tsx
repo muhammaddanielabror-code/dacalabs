@@ -33,7 +33,7 @@ const groups = [
   ]},
   {id:'ads',title:p('Advertising','Advertising'),intro:p('Standalone campaign management for Meta or Google. Ad spend is separate.','Jasa pengelolaan iklan satuan untuk Meta atau Google. Saldo iklan terpisah.'),offers:[
     offer(p('Manage Meta Ads','Kelola Iklan Facebook & Instagram (Meta Ads)'),p('One Meta ad account, campaign setup, weekly optimization, up to two static ad variations using your existing assets, and reporting on tracked WhatsApp conversations. Ad spend and new photo or video production are separate.','Satu akun iklan Meta, setup kampanye, optimasi mingguan, hingga dua variasi iklan statis dari aset yang kamu punya, dan laporan percakapan WhatsApp yang tercatat. Saldo iklan serta produksi foto atau video baru terpisah.'),'From '+usd(4_000_000)+' / month','Mulai Rp4 juta / bulan'),
-    offer(p('Manage Google Ads','Kelola Google Ads'),p('Campaign management and reporting for Google Ads.','Pengelolaan kampanye dan laporan untuk Google Ads.'),usd(2_500_000)+' / month','Rp2,5 juta / bulan'),
+    offer(p('Google Search Ads Management','Kelola Google Search Ads'),p('Keyword research, Search campaign setup, weekly optimization and reporting. Chat or form conversions are tracked where your setup supports it. Ad spend is paid separately.','Riset kata kunci, setup iklan di hasil pencarian Google, optimasi mingguan, dan laporan. Chat atau formulir dilacak jika pengaturan websitemu mendukung. Saldo iklan dibayar terpisah.'),'From '+usd(3_500_000)+' / month','Mulai Rp3,5 juta / bulan'),
   ]},
   {id:'security',title:p('Web & API Security','Keamanan Web & API'),intro:p('Choose the check that fits your website or system. You do not need to start with the first option. We work only on agreed systems with written authorization.','Pilih pemeriksaan yang sesuai dengan website atau sistemmu. Tidak harus mulai dari pilihan pertama. Kami hanya memeriksa sistem yang disepakati dan sudah mendapat izin tertulis.'),offers:[
     offer(p('Website Security Check','Cek Keamanan Website'),p('A configuration review for a simple business website, plus a short report of recommended improvements. Implementation is separate.','Pemeriksaan konfigurasi untuk satu website profil sederhana, dengan laporan singkat dan saran perbaikan. Pelaksanaan perbaikan terpisah.'),usdRange(3_000_000,5_000_000),'Rp3–5 juta'),
@@ -66,7 +66,7 @@ const benefits:Record<string,Pair[]> = {
   ],
   ads:[
     p('Test which offers and creatives attract interest on Instagram and Facebook.','Ukur penawaran dan materi iklan mana yang paling menarik minat di Instagram dan Facebook.'),
-    p('Reach people already searching for a service or product like yours.','Jangkau orang yang sudah mencari produk atau jasa seperti milikmu.'),
+    p('Reach people already searching for what you sell and see which searches lead to inquiries where tracking is available.','Jangkau orang yang sudah mencari produk atau jasamu, lalu lihat pencarian mana yang menghasilkan pertanyaan jika bisa dilacak.'),
   ],
   security:[
     p('Know which basic changes to make first without buying a full assessment.','Tahu konfigurasi dasar mana yang perlu dibenahi dulu tanpa membeli asesmen menyeluruh.'),
