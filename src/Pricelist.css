@@ -93,3 +93,4 @@
 .deployment-group-head>.eyebrow{display:block;padding:0;margin-bottom:.35rem}
 .deployment-group-head h2{display:block;margin:0;padding:0}
 .deployment-group-head p{margin:.55rem 0 0}
+@media(max-width:630px){#deployment .pricing-more>.pricing-list>li:last-child:nth-child(odd){grid-column:1/-1}}
