@@ -1,4 +1,44 @@
 import React,{useEffect,useRef,useState} from 'react';import{createRoot}from'react-dom/client';import{ArrowUpRight,Plus,X,Menu,ChevronDown}from'lucide-react';import{services,categories,categoryIntro,projects,challenges,steps,ui,p,type Pair,type Lang}from'./content';import './style.css';import ServiceCards from './ServiceCards';import CapabilityOrbit from './CapabilityOrbit';import{consultationUrl,whatsappUrl}from'./whatsapp';const ids=['capabilities','work','approach','credentials'];
+const heroLines:Record<Lang,string[]> = {
+  id:[ui.hero[1],'Balas chat pelanggan lebih cepat.','Buat website yang siap jual.'],
+  en:[ui.hero[0],'Reply to customers faster.','Build a website ready to sell.'],
+};
+function HeroHeadline({lang}:{lang:Lang}){
+  const lines=heroLines[lang];
+  const [frame,setFrame]=useState({line:0,count:0,typing:false});
+  useEffect(()=>{
+    const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let timer:number|undefined, stage=0, count=lines[0].length;
+    const sequence=[0,1,2,0];
+    function step(){
+      const next=lines[sequence[stage]];
+      if(count<next.length){
+        count++;
+        setFrame({line:sequence[stage],count,typing:true});
+        timer=window.setTimeout(step,34);
+      }else{
+        setFrame({line:sequence[stage],count,typing:false});
+        if(stage<sequence.length-1)timer=window.setTimeout(()=>{stage++;count=0;step()},2300);
+      }
+    }
+    function reset(){
+      window.clearTimeout(timer);
+      stage=0;
+      count=preference.matches?lines[0].length:0;
+      setFrame({line:0,count,typing:false});
+      if(!preference.matches)timer=window.setTimeout(step,100);
+    }
+    reset();
+    preference.addEventListener('change',reset);
+    return()=>{window.clearTimeout(timer);preference.removeEventListener('change',reset)};
+  },[lines]);
+  const display=lines[frame.line];
+  return <h1 className="hero-type" aria-label={lines[0]}>
+    <span className="hero-type-static" aria-hidden="true">{lines[0]}</span>
+    {lines.map(line=><span className="hero-type-measure" key={line} aria-hidden="true">{line}</span>)}
+    <span className="hero-type-live" aria-hidden="true">{display.slice(0,frame.count)}{frame.typing&&<span className="hero-type-caret"/>}<span className="hero-type-tail">{display.slice(frame.count)}</span></span>
+  </h1>;
+}
 function App(){const[lang,setLang]=useState<Lang>(()=>localStorage.getItem('daca-lang')==='id'?'id':'en');const t=(v:Pair)=>v[lang==='en'?0:1];const[menu,setMenu]=useState(false),[active,setActive]=useState(''),[cat,setCat]=useState(0),[service,setService]=useState<number|null>(null),[project,setProject]=useState<number|null>(null),[form,setForm]=useState(false),[selected,setSelected]=useState(''),[error,setError]=useState('');const dialog=useRef<HTMLDialogElement>(null);const shown=service!==null||project!==null||form;const openForm=(s?:number)=>{setSelected(s===undefined?'':String(s));setService(null);setProject(null);setError('');setForm(true)};const close=()=>{setService(null);setProject(null);setForm(false)};
 useEffect(()=>{if(!menu)return;const onKey=(e:KeyboardEvent)=>{if(e.key==='Escape'){setMenu(false);document.querySelector<HTMLButtonElement>('.menu')?.focus()}};document.addEventListener('keydown',onKey);return()=>document.removeEventListener('keydown',onKey)},[menu]);
 useEffect(()=>{document.documentElement.lang=lang;localStorage.setItem('daca-lang',lang);document.title=t(p('DACA Labs | AI Agents and Business Systems','DACA Labs | AI Agent dan Sistem Bisnis'));document.querySelector('meta[name="description"]')?.setAttribute('content',t(p('DACA Labs builds AI agents to handle customer chats, summarize outlet reports, and reduce repeat data entry. Also explore our website, marketing, and security services.','DACA Labs membuat AI Agent untuk menangani chat pelanggan, merangkum laporan outlet, dan mengurangi input ulang. Tersedia juga layanan website, pemasaran, dan keamanan.')))},[lang]);
@@ -8,7 +48,7 @@ useEffect(()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{i
 const nav=t(ui.nav).split('|');const external=(url:string,label:string)=> <a href={url} target="_blank" rel="noopener noreferrer">{label}<ArrowUpRight size={16}/></a>;const list=(value:Pair)=><ul className="lined-list">{t(value).split('|').map(v=><li key={v}>{v}</li>)}</ul>;
 function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const data=new FormData(e.currentTarget);const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),description=String(data.get('description')||'').trim();if(!name||!/^\S+@\S+\.\S+$/.test(email)||selected===''||!description){setError(t(ui.required));return;}const labels=t(ui.fields).split('|');const values=[name,email,String(data.get('company')||'—'),t(services[+selected].title),String(data.get('engagement')||'—'),String(data.get('budget')||'—'),description];window.open(whatsappUrl(lang,values),'_blank','noopener,noreferrer');setError('');}
 return <><a className="skip" href="#main">{t(p('Skip to content','Langsung ke konten'))}</a><header className={menu?"menu-is-open":""}><a className="wordmark" href="#" aria-label="DACA Labs"><img src="/assets/logo.webp" alt=""/>DACA LABS<span>®</span></a><nav id="main-navigation" className={menu?'open':''} aria-label={t(p('Main navigation','Navigasi utama'))}>{ids.map((id,i)=><React.Fragment key={id}><a href={'#'+id} className={active===id?'active':''} onClick={()=>setMenu(false)}>{nav[i]}</a>{i===0&&<a href="/pricelist/" onClick={()=>setMenu(false)}>Pricelist</a>}</React.Fragment>)}</nav><div className="header-actions"><div className="language" aria-label={t(p('Language','Bahasa'))}>{(['en','id']as Lang[]).map(l=><button key={l} onClick={()=>setLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div><a className="button small" href={consultationUrl(lang)} target="_blank" rel="noopener noreferrer">{t(ui.start)}</a><button className="menu" onClick={()=>setMenu(!menu)} aria-label={t(ui.menu)} aria-expanded={menu} aria-controls="main-navigation">{menu?<X/>:<Menu/>}</button></div></header>
-<main id="main"><section className="hero"><div className="hero-layout"><div className="hero-copy"><h1>{t(ui.hero)}</h1><p>{t(ui.sub)}</p><div className="actions"><a className="button" href={consultationUrl(lang)} target="_blank" rel="noopener noreferrer">{t(p('Book a Consultation','Konsultasi Sekarang'))}</a><a className="text-link" href="#work">{t(p('View work','Lihat proyek'))} <span aria-hidden="true">›</span></a></div></div><div className="hero-art"><CapabilityOrbit lang={lang} onOpen={setService} blocked={shown||menu}/></div></div><div className="hero-bottom"><span className="mono">BUILD BETTER. OPERATE SMARTER. GROW FASTER.</span><a className="mono" href="#capabilities">{t(p('SCROLL TO EXPLORE','SCROLL UNTUK MENJELAJAHI'))}<ChevronDown size={15}/></a></div></section>
+<main id="main"><section className="hero"><div className="hero-layout"><div className="hero-copy"><HeroHeadline key={lang} lang={lang}/><p>{t(ui.sub)}</p><div className="actions"><a className="button" href={consultationUrl(lang)} target="_blank" rel="noopener noreferrer">{t(p('Book a Consultation','Konsultasi Sekarang'))}</a><a className="text-link" href="#work">{t(p('View work','Lihat proyek'))} <span aria-hidden="true">›</span></a></div></div><div className="hero-art"><CapabilityOrbit lang={lang} onOpen={setService} blocked={shown||menu}/></div></div><div className="hero-bottom"><span className="mono">BUILD BETTER. OPERATE SMARTER. GROW FASTER.</span><a className="mono" href="#capabilities">{t(p('SCROLL TO EXPLORE','SCROLL UNTUK MENJELAJAHI'))}<ChevronDown size={15}/></a></div></section>
 <section className="intro reveal"><span className="eyebrow">{t(p('THE DACA PERSPECTIVE','PERSPEKTIF DACA'))}</span><div><h2>{t(ui.statement)}</h2><div className="intro-note"><span className="blue-dot"/><p>{t(ui.trust)}<small>{t(ui.trustDesc)}</small></p></div></div></section>
 <section id="capabilities" className="section reveal"><div className="section-head"><span className="eyebrow">{nav[0]}</span><div><h2>{t(ui.cap)}</h2><p>{t(ui.capSub)}</p></div></div><ServiceCards lang={lang} onOpen={setService}/><div className="service-index">{services.map((s,i)=><button className="service-row" key={i} onClick={()=>setService(i)}><span className="number">0{i+1}</span><h3>{t(s.title)}</h3><p>{t(s.desc)}</p><ArrowUpRight className="row-arrow"/></button>)}</div></section>
 <section id="work" className="section work reveal"><div className="section-head"><span className="eyebrow">{nav[1]}</span><div><h2>{t(ui.work)}</h2><p>{t(ui.workSub)}</p></div></div><div className="category-nav" role="tablist" aria-label={nav[1]}>{categories.map((c,i)=><button key={i} role="tab" aria-selected={cat===i} aria-controls="work-panel" id={'category-'+i} onClick={()=>setCat(i)} onKeyDown={e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();const next=(i+(e.key==="ArrowRight"?1:4))%5;setCat(next);document.getElementById("category-"+next)?.focus()}}}><span>0{i+1}</span>{t(c)}</button>)}</div><div id="work-panel" role="tabpanel" aria-labelledby={'category-'+cat}><div className={'project-showcase showcase-'+cat}><div className="showcase-meta mono"><span>{t(categories[cat])}</span><span>{t(p('SELECTED APPLICATIONS','APLIKASI TERPILIH'))}</span></div><div className="showcase-type">{t([p('Digital.|Built to work.','Digital.|Siap bekerja.'),p('Identity|with purpose.','Identitas|yang bermakna.'),p('Stories|that connect.','Cerita|yang terhubung.'),p('Systems.|In sync.','Sistem.|Selaras.'),p('Growth.|By design.','Tumbuh.|Terencana.')][cat]).split('|').map((v,i)=>i===0?<React.Fragment key={i}>{v}<br/></React.Fragment>:<span key={i}>{v}</span>)}</div><div className="showcase-footer"><p>{t(categoryIntro[cat])}</p><span className="mono">DACA LABS / {t(p('TYPOGRAPHIC PRESENTATION','PRESENTASI TIPOGRAFI'))}</span></div></div><div>{projects.map((proj,i)=>proj.category===cat&&<button key={i} className="project-row" onClick={()=>setProject(i)}><h3>{proj.name}</h3><span>{t(proj.scope).split('|')[0]}</span><Plus size={23}/></button>)}</div></div><p className="note attribution">{t(ui.attribution)}</p></section>
