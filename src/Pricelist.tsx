@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react';
 import {ArrowUpRight,ArrowLeft,ArrowDown} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
+import {PriceArtwork} from './PriceArtwork';
 
 type Offer = {name:Pair; detail:Pair; price:Pair};
 const offer=(name:Pair,detail:Pair,en:string,id=en):Offer=>({name,detail,price:p(en,id)});
@@ -24,13 +25,13 @@ const groups = [
     offer(p('Workflow automation','Otomasi Bisnis'),p('One workflow connecting up to two apps with existing integrations.','Satu alur yang menghubungkan maksimal dua aplikasi dengan integrasi yang sudah tersedia.'),'From Rp4.5 million','Mulai Rp4,5 juta'),
     {name:p('Custom AI agent','AI Agent Kustom'),detail:p('An agent connected to your systems and business rules.','Agen AI yang terhubung ke sistem dan aturan bisnis kamu.'),price:custom},
   ]},
-  {id:'social',title:p('Social Media','Kelola Sosmed'),intro:p('Organic content management, separate from paid ads.','Pengelolaan konten organik, terpisah dari iklan berbayar.'),offers:[
+  {id:'social',title:p('Social Media','Kelola Sosmed'),intro:p('Three ways to grow: organic content, content plus Meta Ads, or campaigns across up to two ad channels. Ad spend is separate.','Tiga pilihan: konten organik, konten + Meta Ads, atau kampanye di maksimal dua kanal iklan. Saldo iklan terpisah.'),offers:[
     offer(p('Social Media Starter','Social Media Starter'),p('One Instagram account, six organic posts per month, captions, scheduling and monthly reporting. No ad management.','Satu akun Instagram, enam konten organik per bulan, caption, penjadwalan, dan laporan bulanan. Tidak termasuk pengelolaan iklan.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
-  ]},
-  {id:'ads',title:p('Advertising','Advertising'),intro:p('Choose a content and ads package or standalone campaign management. Ad spend is paid separately.','Pilih paket konten + iklan atau pengelolaan iklan saja. Saldo iklan dibayar terpisah.'),offers:[
     offer(p('Social + Ads Growth','Social + Ads Growth'),p('One Instagram account, eight organic posts, two ad concepts with four variations in total, Meta Ads management, weekly optimization, and reports on tracked WhatsApp conversations. Ad spend, on-site shooting, talent and cinematic productions are separate.','Satu akun Instagram, delapan konten organik, dua konsep iklan dengan total empat variasi, pengelolaan Meta Ads, optimasi mingguan, dan laporan percakapan WhatsApp yang tercatat. Saldo iklan, shooting di lokasi, talent, dan produksi sinematik terpisah.'),'Rp8 million / month','Rp8 juta / bulan'),
     offer(p('Full-Scale Digital Marketing','Full-Scale Digital Marketing'),p('Campaign strategy, twelve organic posts, up to six ad variations, management of up to two ad channels, and lead reporting where tracking is available. Final scope is agreed before work starts.','Strategi kampanye, dua belas konten organik, hingga enam variasi iklan, pengelolaan maksimal dua kanal iklan, serta laporan prospek dari kanal yang bisa dilacak. Cakupan akhir disepakati sebelum mulai.'),'From Rp15 million / month','Mulai Rp15 juta / bulan'),
-    offer(p('Manage Meta Ads','Kelola Meta Ads'),p('Campaign management and reporting for Facebook and Instagram Ads.','Pengelolaan kampanye dan laporan untuk iklan Facebook dan Instagram.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
+  ]},
+  {id:'ads',title:p('Advertising','Advertising'),intro:p('Standalone campaign management for Meta or Google. Ad spend is separate.','Jasa pengelolaan iklan satuan untuk Meta atau Google. Saldo iklan terpisah.'),offers:[
+    offer(p('Manage Meta Ads','Kelola Iklan Facebook & Instagram (Meta Ads)'),p('One Meta ad account, campaign setup, weekly optimization, up to two static ad variations using your existing assets, and reporting on tracked WhatsApp conversations. Ad spend and new photo or video production are separate.','Satu akun iklan Meta, setup kampanye, optimasi mingguan, hingga dua variasi iklan statis dari aset yang kamu punya, dan laporan percakapan WhatsApp yang tercatat. Saldo iklan serta produksi foto atau video baru terpisah.'),'From Rp4 million / month','Mulai Rp4 juta / bulan'),
     offer(p('Manage Google Ads','Kelola Google Ads'),p('Campaign management and reporting for Google Ads.','Pengelolaan kampanye dan laporan untuk Google Ads.'),'Rp2.5 million / month','Rp2,5 juta / bulan'),
   ]},
   {id:'security',title:p('Web & API Security','Keamanan Web & API'),intro:p('Prioritize risks before deciding what to fix. Work takes place only on agreed systems with written authorization.','Ketahui risiko mana yang perlu ditangani lebih dulu. Pemeriksaan hanya dilakukan pada sistem yang disepakati dengan izin tertulis.'),offers:[
@@ -58,10 +59,12 @@ const benefits:Record<string,Pair[]> = {
     p('Reduce double entry when information moves between apps.','Kurangi input ulang saat data berpindah antar aplikasi.'),
     p('Offload a recurring task while keeping its rules tied to your business.','Alihkan tugas berulang ke agen AI yang mengikuti aturan bisnismu.'),
   ],
-  social:[p('Keep Instagram active without planning and publishing every post yourself.','Jaga Instagram tetap aktif tanpa harus merencanakan dan menerbitkan semuanya sendiri.')],
-  ads:[
+  social:[
+    p('Keep Instagram active without planning and publishing every post yourself.','Jaga Instagram tetap aktif tanpa harus merencanakan dan menerbitkan semuanya sendiri.'),
     p('Publish regularly and test which ad messages bring people into chat.','Jaga konten tetap rutin sambil menguji materi iklan yang mendorong calon pelanggan untuk chat.'),
     p('Coordinate content and campaigns across channels with one plan.','Jalankan konten dan kampanye lintas kanal dengan satu rencana.'),
+  ],
+  ads:[
     p('Test which offers and creatives attract interest on Instagram and Facebook.','Ukur penawaran dan materi iklan mana yang paling menarik minat di Instagram dan Facebook.'),
     p('Reach people already searching for a service or product like yours.','Jangkau orang yang sudah mencari produk atau jasa seperti milikmu.'),
   ],
@@ -105,10 +108,20 @@ export default function Pricelist(){
       </nav>
       {groups.map((g,i)=><section id={g.id} key={g.id} className="pricing-group" aria-labelledby={'heading-'+g.id}>
         <div className="pricing-group-head"><span className="eyebrow">{'0'+(i+1)} / {t(p('SERVICES','LAYANAN'))}</span><div><h2 id={'heading-'+g.id}>{t(g.title)}</h2><p>{t(g.intro)}</p></div></div>
-        <ul className="pricing-list">{g.offers.map((o,j)=><li key={o.name[0]}>
-          <div><h3>{t(o.name)}</h3><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p><strong>{t(p('Included: ','Cakupan: '))}</strong>{t(o.detail)}</p></div>
-          <div className="pricing-action"><strong>{t(o.price)}</strong><a href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p('Ask about '+o.name[0]+' on WhatsApp','Tanya '+o.name[1]+' lewat WhatsApp'))}>{o.name[0]==='WhatsApp Chatbot Starter'?t(p('Order on WhatsApp','Pesan via WhatsApp')):t(p('Discuss Package','Diskusikan Paket'))}<ArrowUpRight size={15} aria-hidden="true"/></a></div>
-        </li>)}</ul>
+        <ul className="pricing-list">{g.offers.map((o,j)=>{
+          const starter=o.name[0]==='WhatsApp Chatbot Starter';
+          const featured=o.name[0]==='Social + Ads Growth';
+          return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
+            <PriceArtwork group={g.id} index={j+1}/>
+            <div className="pricing-card-body">
+              {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
+              <h3>{t(o.name)}</h3>
+              <strong className="pricing-card-price">{t(o.price)}</strong>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
+            </div>
+          </li>;
+        })}</ul>
         {g.note&&<p className="pricing-note">{t(g.note)}</p>}
       </section>)}
       <section className="pricing-questions" aria-labelledby="pricing-faq"><h2 id="pricing-faq">{t(p('Before you decide','Sebelum kamu memilih'))}</h2><div>{questions.map(([q,a])=><details key={q[0]}><summary>{t(q)}</summary><p>{t(a)}</p></details>)}</div></section>
