@@ -92,6 +92,21 @@ export default function Pricelist(){
   const t=(v:Pair)=>v[lang==='en'?0:1];
   const changeLang=(l:Lang)=>{setLang(l);try{localStorage.setItem('daca-lang',l)}catch{}};
   const href=(name?:Pair)=>'https://wa.me/6285143405661?text='+encodeURIComponent(name?t(p('Hello DACA Labs, I’d like to discuss '+name[0]+'.','Halo DACA Labs, saya ingin tanya tentang '+name[1]+'.')):t(p('Hello DACA Labs, I’d like help choosing a service.','Halo DACA Labs, saya ingin dibantu memilih layanan.')));
+  const renderOffers=(g:(typeof groups)[number],start=0,end=g.offers.length)=><ul className="pricing-list">{g.offers.slice(start,end).map((o,idx)=>{
+          const j=start+idx;
+          const starter=o.name[0]==='WhatsApp Chatbot Starter';
+          const featured=o.name[0]==='Social + Ads Growth';
+          return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
+            <PriceArtwork group={g.id} index={j+1}/>
+            <div className="pricing-card-body">
+              {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
+              <h3>{t(o.name)}</h3>
+              <strong className="pricing-card-price">{t(o.price)}</strong>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
+            </div>
+          </li>;
+        })}</ul>
   return <div className="pricing-page">
     <a className="skip" href="#main">{t(p('Skip to content','Langsung ke konten'))}</a>
     <header className="pricing-header"><a className="wordmark" href="/" aria-label="DACA Labs"><img src="/assets/logo.webp" alt=""/>DACA LABS<span>®</span></a><div className="header-actions"><div className="language" aria-label={t(p('Language','Bahasa'))}>{(['en','id'] as Lang[]).map(l=><button key={l} onClick={()=>changeLang(l)} aria-pressed={lang===l}>{l.toUpperCase()}</button>)}</div></div></header>
@@ -106,21 +121,18 @@ export default function Pricelist(){
       </nav>
       {groups.map((g,i)=><section id={g.id} key={g.id} className="pricing-group" aria-labelledby={'heading-'+g.id}>
         <div className="pricing-group-head"><span className="eyebrow">{'0'+(i+1)} / {t(p('SERVICES','LAYANAN'))}</span><div><h2 id={'heading-'+g.id}>{t(g.title)}</h2><p>{t(g.intro)}</p></div></div>
-        <ul className="pricing-list">{g.offers.map((o,j)=>{
-          const starter=o.name[0]==='WhatsApp Chatbot Starter';
-          const featured=o.name[0]==='Social + Ads Growth';
-          return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
-            <PriceArtwork group={g.id} index={j+1}/>
-            <div className="pricing-card-body">
-              {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
-              <h3>{t(o.name)}</h3>
-              <strong className="pricing-card-price">{t(o.price)}</strong>
-              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
-              <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
-            </div>
-          </li>;
-        })}</ul>
-        {g.note&&<p className="pricing-note">{t(g.note)}</p>}
+        {g.id==='deployment'?<>
+          {renderOffers(g,0,4)}
+          <details className="pricing-more">
+            <summary>
+              <span className="pricing-more-show">{t(p('View all '+g.offers.length+' Deployment services','Lihat semua '+g.offers.length+' layanan Deployment'))}</span>
+              <span className="pricing-more-hide">{t(p('Show fewer Deployment services','Tampilkan lebih sedikit layanan'))}</span>
+              <ArrowDown size={17} aria-hidden="true"/>
+            </summary>
+            {renderOffers(g,4)}
+            {g.note&&<p className="pricing-note">{t(g.note)}</p>}
+          </details>
+        </>:renderOffers(g)}
         {g.id==='social'&&<aside className="pricing-repair" aria-labelledby="pricing-custom-social-title">
           <div><span className="eyebrow">{t(p('04 / CUSTOM OPTION','04 / OPSI CUSTOM'))}</span><h3 id="pricing-custom-social-title">{t(p('Custom Social Media Management','Kelola Sosmed Custom'))}</h3><p>{t(p('Need something outside the three packages? Tell us which channels you want managed, what content you need, and whether you want help with ads or production. We’ll agree on the scope and price before work starts.','Butuh sesuatu di luar tiga paket? Ceritakan kanal yang ingin dikelola, konten yang dibutuhkan, dan apakah kamu perlu bantuan iklan atau produksi materi. Cakupan dan harga disepakati sebelum mulai.'))}</p></div>
           <div className="pricing-repair-action"><strong>{t(p('Request a quote','Minta penawaran'))}</strong><a className="button" href={href(p('Custom Social Media Management','Kelola Sosmed Custom'))} target="_blank" rel="noopener noreferrer">{t(p('Discuss your needs on WhatsApp','Ceritakan kebutuhanmu via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a></div>
