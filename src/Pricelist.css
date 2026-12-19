@@ -7,7 +7,7 @@
 .pricing-lead .eyebrow,.pricing-group-head .eyebrow{color:#2444c5}
 .pricing-lead h1{font-size:clamp(3rem,6.6vw,6.4rem);line-height:.98;letter-spacing:-.065em;margin-top:.75rem;text-wrap:balance}
 .pricing-lead p,.pricing-contact p{margin:0 0 1.2rem;max-width:34rem}
-.pricing-chooser{display:block;margin-bottom:clamp(55px,9vw,115px)}
+.pricing-main>.pricing-chooser{display:block;position:static;inset:auto;padding:0;border:0;background:none;margin-bottom:clamp(55px,9vw,115px);scroll-margin-top:84px}
 .pricing-chooser h2{font-size:clamp(1.65rem,3vw,2.5rem);margin-bottom:1rem}
 .pricing-chooser ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;list-style:none;border:1px solid var(--line)}
 .pricing-chooser li+li{border-left:1px solid var(--line)}
@@ -16,7 +16,7 @@
 .pricing-chooser .mono{grid-column:1/-1;color:#2444c5}
 .pricing-chooser strong,.pricing-chooser small{display:block;line-height:1.35}
 .pricing-chooser small{color:#565656;margin-top:.28rem;font-size:.78rem}
-.pricing-group{margin-bottom:clamp(55px,9vw,115px)}
+.pricing-group{margin-bottom:clamp(55px,9vw,115px);scroll-margin-top:84px}
 .pricing-group-head{display:grid;grid-template-columns:1fr 3fr;gap:1rem;margin-bottom:1.45rem;align-items:start}
 .pricing-group-head .eyebrow{padding-top:.45rem}
 .pricing-group-head h2,.pricing-contact h2,.pricing-questions h2{font-size:clamp(2.1rem,4.6vw,4rem)}
@@ -79,7 +79,6 @@
 .pricing-more>.pricing-list{margin-top:1rem}
 @media(max-width:630px){.pricing-more summary{width:100%}}
 .pricing-currency-note{font-size:.83rem;line-height:1.45;margin-top:1rem;color:#565656}
-#deployment{scroll-margin-top:18px}
 #deployment>.pricing-group-head h2{line-height:1.12}
 .pricing-subgroup+.pricing-subgroup{margin-top:clamp(24px,4.5vw,56px)}
 .pricing-subgroup>h3{font-size:clamp(1.2rem,2.15vw,1.65rem);font-weight:650;line-height:1.25}
