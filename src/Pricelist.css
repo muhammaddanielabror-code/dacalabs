@@ -89,3 +89,7 @@
 .pricing-example h4{font-size:clamp(1rem,2.2vw,1.38rem);font-weight:650;line-height:1.3;margin:.25rem 0}
 .pricing-example p{max-width:48rem}
 .pricing-example a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;color:#2444c5;text-decoration:underline;text-underline-offset:4px;font-size:.85rem;font-weight:600}
+.deployment-group-head{display:block}
+.deployment-group-head>.eyebrow{display:block;padding:0;margin-bottom:.35rem}
+.deployment-group-head h2{display:block;margin:0;padding:0}
+.deployment-group-head p{margin:.55rem 0 0}
