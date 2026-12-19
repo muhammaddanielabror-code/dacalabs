@@ -145,7 +145,14 @@ export default function Pricelist(){
           </details>
         </>:g.id==='ads'?<>
           <div className="pricing-subgroup"><h3>{t(p('Paid Ads','Iklan berbayar'))}</h3><p>{t(p('Ad spend is paid separately to the platform.','Saldo iklan dibayar terpisah ke platform.'))}</p>{renderOffers(g,0,2)}</div>
-          <div className="pricing-subgroup"><h3>{t(p('Organic Search','Pencarian organik'))}</h3><p>{t(p('Find out what to improve, or let us make the agreed improvements each month. No ad spend.','Mau tahu apa yang perlu dibenahi, atau mau kami kerjakan sekalian? Pilih cek sekali bayar atau kelola bulanan. Tidak ada saldo iklan.'))}</p>{renderOffers(g,2)}</div>
+          <div className="pricing-subgroup"><h3>{t(p('Organic Search','Pencarian organik'))}</h3><p>{t(p('Find out what to improve, or let us make the agreed improvements each month. No ad spend.','Mau tahu apa yang perlu dibenahi, atau mau kami kerjakan sekalian? Pilih cek sekali bayar atau kelola bulanan. Tidak ada saldo iklan.'))}</p>{renderOffers(g,2)}
+            <aside className="pricing-example" aria-labelledby="seo-example-title">
+              <span className="eyebrow">{t(p('EXAMPLE FROM OUR FOUNDER’S WORK','CONTOH PENGALAMAN FOUNDER'))}</span>
+              <h4 id="seo-example-title">{t(p('BarberSmart: making franchise information easier to find','BarberSmart: informasi kemitraan lebih mudah ditemukan'))}</h4>
+              <p>{t(p('Our founder helped with the official website and franchise materials for BarberSmart, and worked on improving how people looking for a barbershop franchise could find that information. Rankings and mentions can vary; we don’t guarantee a position.','Founder kami membantu website resmi dan materi kemitraan BarberSmart, serta mengupayakan agar informasinya lebih mudah ditemukan oleh orang yang mencari franchise barbershop. Posisi hasil pencarian bisa berubah dan tidak dijamin.'))}</p>
+              <a href="https://www.barbersmart.id/" target="_blank" rel="noopener noreferrer">{t(p('View the BarberSmart website','Lihat website BarberSmart'))}<ArrowUpRight size={15} aria-hidden="true"/></a>
+            </aside>
+          </div>
         </>:renderOffers(g)}
         {g.id==='social'&&<aside className="pricing-repair" aria-labelledby="pricing-custom-social-title">
           <div><span className="eyebrow">{t(p('04 / CUSTOM OPTION','04 / OPSI CUSTOM'))}</span><h3 id="pricing-custom-social-title">{t(p('Custom Social Media Management','Kelola Sosmed Custom'))}</h3><p>{t(p('Need something outside the three packages? Tell us which channels you want managed, what content you need, and whether you want help with ads or production. We’ll agree on the scope and price before work starts.','Butuh sesuatu di luar tiga paket? Ceritakan kanal yang ingin dikelola, konten yang dibutuhkan, dan apakah kamu perlu bantuan iklan atau produksi materi. Cakupan dan harga disepakati sebelum mulai.'))}</p></div>
