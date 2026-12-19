@@ -66,3 +66,9 @@ header{height:94px;background:rgba(250,250,248,.95);border-bottom-color:transpar
 .booking-demo-content p{font-size:.88rem;line-height:1.5;margin:.75rem 0}
 .booking-demo-content .button{margin:.35rem 0 0;white-space:normal;line-height:1.35}
 @media(max-width:630px){.booking-demo-content{padding:.65rem}.booking-demo video{aspect-ratio:8/9;max-height:60vh}.booking-demo summary span{display:block;margin-inline-start:1.05rem}.booking-demo-content .button{width:100%}}
+
+/* Keep action links legible inside service and project drawers. */
+.dialog-inner a.button,.dialog-inner a.button:visited{color:#fff;background:#0059bd}
+.dialog-inner a.button:hover{color:#fff;background:#004b9f}
+.dialog-inner a.button:focus-visible{outline:2px solid #112f82;outline-offset:3px}
+.dialog-inner a.button svg{flex:0 0 auto}
