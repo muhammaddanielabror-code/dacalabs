@@ -113,7 +113,14 @@ export default function Pricelist(){
               <h3>{t(o.name)}</h3>
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
-              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='Company website'&&<div className="pricing-work-example"><span className="eyebrow">{t(p('PORTFOLIO EXAMPLE','CONTOH PORTOFOLIO'))}</span><p>{t(p('Gerbang Usaha: business website and partnership catalog.','Gerbang Usaha: website perusahaan dan katalog kemitraan.'))}</p><a href="https://gerbangusaha.id/" target="_blank" rel="noopener noreferrer">gerbangusaha.id<ArrowUpRight size={14} aria-hidden="true"/></a></div>}</details>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              {o.name[0]==='Company website'&&<details className="pricing-card-details pricing-client-portfolio">
+                <summary>{t(p('View client portfolio','Lihat portofolio klien'))}</summary>
+                <div className="pricing-work-example">
+                  <p>{t(p('Gerbang Usaha: business website and partnership catalog.','Gerbang Usaha: website perusahaan dan katalog kemitraan.'))}</p>
+                  <a href="https://gerbangusaha.id/" target="_blank" rel="noopener noreferrer">gerbangusaha.id<ArrowUpRight size={14} aria-hidden="true"/></a>
+                </div>
+              </details>}
               {o.name[0]==='Cinematic 3D Website Starter'&&<details className="pricing-card-details pricing-starter-demos">
                 <summary>{t(p('View website demos','Lihat demo website'))}</summary>
                 <div className="pricing-starter-demo-links">
