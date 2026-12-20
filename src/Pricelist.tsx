@@ -114,14 +114,14 @@ export default function Pricelist(){
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
               <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='Company website'&&<div className="pricing-work-example"><span className="eyebrow">{t(p('PORTFOLIO EXAMPLE','CONTOH PORTOFOLIO'))}</span><p>{t(p('Gerbang Usaha: business website and partnership catalog.','Gerbang Usaha: website perusahaan dan katalog kemitraan.'))}</p><a href="https://gerbangusaha.id/" target="_blank" rel="noopener noreferrer">gerbangusaha.id<ArrowUpRight size={14} aria-hidden="true"/></a></div>}</details>
-              {o.name[0]==='Cinematic 3D Website Starter'&&<div className="pricing-work-example pricing-starter-demos">
-                <span className="eyebrow">{t(p('INTERACTIVE DEMOS','DEMO INTERAKTIF'))}</span>
+              {o.name[0]==='Cinematic 3D Website Starter'&&<details className="pricing-card-details pricing-starter-demos">
+                <summary>{t(p('View website demos','Lihat demo website'))}</summary>
                 <div className="pricing-starter-demo-links">
                   <a href="https://nike-slider.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label={t(p('Jordan sneaker demo (new tab)','Demo sepatu Jordan (tab baru)'))}>{t(p('Jordan sneakers','Sepatu Jordan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
                   <a href="https://cinematic-product-template.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label={t(p('Watch demo (new tab)','Demo jam tangan (tab baru)'))}>{t(p('Watch','Jam tangan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
                 </div>
                 <p>{t(p('Visual references only. Features depend on the agreed scope.','Contoh visual. Fitur mengikuti cakupan yang disepakati.'))}</p>
-              </div>}
+              </details>}
               <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
             </div>
           </li>;
