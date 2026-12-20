@@ -118,7 +118,6 @@ export default function Pricelist(){
                 <summary>{t(p('View website demos','Lihat demo website'))}</summary>
                 <div className="pricing-starter-demo-links">
                   <a href="https://nike-slider.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label={t(p('Jordan sneaker demo (new tab)','Demo sepatu Jordan (tab baru)'))}>{t(p('Jordan sneakers','Sepatu Jordan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
-                  <a href="https://cinematic-product-template.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label={t(p('Watch demo (new tab)','Demo jam tangan (tab baru)'))}>{t(p('Watch','Jam tangan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
                 </div>
                 <p>{t(p('Visual references only. Features depend on the agreed scope.','Contoh visual. Fitur mengikuti cakupan yang disepakati.'))}</p>
               </details>}
