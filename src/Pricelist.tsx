@@ -71,10 +71,87 @@ function Website3DArtwork({lang}:{lang:Lang}){
   </div>;
 }
 
+function Website3DPremiumArtwork({lang}:{lang:Lang}){
+  const frame=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=frame.current;
+    if(!el)return;
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false,raf=0;
+    const paint=()=>{
+      raf=0;
+      if(!visible||motion.matches)return;
+      const {top,height}=el.getBoundingClientRect();
+      const view=window.innerHeight;
+      const progress=Math.max(0,Math.min(1,(view*.76-top-height*.5)/(view*.43)));
+      el.style.setProperty('--premium-wipe',`${100-progress*100}%`);
+      el.style.setProperty('--premium-tilt',`${-7+progress*14}deg`);
+      el.style.setProperty('--premium-phase',`${progress*100}%`);
+    };
+    const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
+    observer.observe(el);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    motion.addEventListener('change',schedule);
+    return ()=>{
+      observer.disconnect();
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      motion.removeEventListener('change',schedule);
+      window.cancelAnimationFrame(raf);
+    };
+  },[]);
+  const id=lang==='id';
+  return <div className="pricing-art pricing-premium-3d" ref={frame}>
+    <div className="pricing-premium-3d-copy">
+      <span>CUSTOM DEMO</span><strong>Website<br/>3D Premium</strong>
+      <small>{id?'Gulir: sketsa ke material':'Scroll: sketch to finish'}</small>
+    </div>
+    <div className="pricing-premium-3d-stage" role="img" aria-label={id?'Ilustrasi custom showroom: sketsa berubah menjadi tampilan dengan material kayu, kaca dan batu.':'Custom showroom illustration: a sketch reveals wood, glass and stone finishes.'}>
+      <div className="pricing-premium-3d-screen">
+        <div className="pricing-premium-3d-bar" aria-hidden="true"><span>ATELIER / 01</span><span>◫</span></div>
+        <div className="pricing-premium-3d-scene" aria-hidden="true">
+          <svg viewBox="0 0 360 196" xmlns="http://www.w3.org/2000/svg" className="pricing-premium-3d-blueprint">
+            <defs><pattern id="premium-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#46577b" strokeWidth="1"/></pattern></defs>
+            <path fill="#15243d" d="M0 0h360v196H0z"/><path fill="url(#premium-grid)" d="M0 0h360v196H0z"/>
+            <g transform="translate(0 -6)" stroke="#bdd4ff" strokeWidth="1.3" fill="none">
+              <path d="M42 150L187 188 321 118 174 84zM42 150V57l132-42v69m0-69 147 36v67M187 188v-18L42 133M187 170l134-69"/>
+              <path d="M64 143V73l80-26v70zM91 134V65m27 59V56m76-17 102 25v56l-102-24zm35 9v57m32-49v57M42 150l-20 7 164 45 155-80-20-4" strokeDasharray="4 3"/>
+              <path d="M108 141l51-20 57 14-49 24zm59 18v17m49-41v15l-49 26-59-17v-18"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 360 196" xmlns="http://www.w3.org/2000/svg" className="pricing-premium-3d-finish">
+            <defs>
+              <linearGradient id="premium-bg" x2="1" y2="1"><stop stopColor="#e6c38b"/><stop offset="1" stopColor="#67503d"/></linearGradient>
+              <linearGradient id="premium-glass" x2="1" y2="1"><stop stopColor="#d3e9e3"/><stop offset=".47" stopColor="#789d97"/><stop offset="1" stopColor="#344d45"/></linearGradient>
+              <pattern id="premium-slats" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 0h12v12H0z" fill="#95623e"/><path d="M2 0v12M8 0v12" stroke="#be8d60" strokeWidth="1.6"/></pattern>
+            </defs>
+            <path fill="url(#premium-bg)" d="M0 0h360v196H0z"/>
+            <g transform="translate(0 -6)" strokeLinejoin="round">
+              <path fill="#44382f" opacity=".4" d="M24 158l158 40 152-75-147-39z"/>
+              <path fill="#8b8070" d="M42 150l145 38v7l-145-38z"/><path fill="#645949" d="M187 188l134-70v7l-134 70z"/>
+              <path fill="#d5c8b1" d="M42 150l145 38 134-70-147-34z"/>
+              <path fill="#a97851" d="M42 150V57l132-42v69z"/><path fill="url(#premium-slats)" d="M49 143V62l118-37v57z"/>
+              <path fill="#3d352b" d="M64 143V73l80-26v70z"/><path fill="url(#premium-glass)" d="M68 139V76l72-23v62z"/><path stroke="#332e28" strokeWidth="3" d="M91 133V69m24 56V61"/>
+              <path fill="#51483a" d="M174 15l147 36v67L174 84z"/><path fill="url(#premium-glass)" d="M183 29l128 32v48L183 79z"/>
+              <path stroke="#51483a" strokeWidth="3" d="M215 37v50m32-42v50m32-42v50"/>
+              <path fill="#d5e6d0" opacity=".25" d="M186 61l21-25 16 4-28 33-9-2zm70 25 26-33 15 4-30 35z"/>
+              <path fill="#f6e6c9" d="M108 141l51-20 57 14-49 24z"/><path fill="#bb9e77" d="M108 141l59 18v17l-59-17z"/><path fill="#8c7456" d="M167 159l49-24v15l-49 26z"/>
+              <path fill="#333c2d" d="M257 135l8-2 8 4-2 9-11-1z"/><path stroke="#60724b" strokeWidth="3" fill="none" d="M265 135l-6-13m6 13 7-19m-7 19v-22"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div className="pricing-premium-3d-progress" aria-hidden="true"><i/></div>
+    </div>
+  </div>;
+}
+
+
 const catalogueArt: Readonly<Record<string,string>> = {
   "Business landing page": "01-landing-v4",
   "Company website": "02-company-v2",
-  "Premium Cinematic 3D Website": "04-cinematic-premium",
   "POS setup": "05-pos",
   "Google Play release": "06-play",
   "App Store release": "07-ios",
@@ -202,6 +279,8 @@ export default function Pricelist(){
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
             ):o.name[0]==='Cinematic 3D Website Starter'?(
               <Website3DArtwork lang={lang}/>
+            ):o.name[0]==='Premium Cinematic 3D Website'?(
+              <Website3DPremiumArtwork lang={lang}/>
             ):artwork?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${artwork==='12-search-v2'?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:1936} height={artwork==='01-landing-v4'?912:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
