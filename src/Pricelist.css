@@ -56,6 +56,9 @@
 .pricing-card-details .pricing-benefit{font-weight:550;color:#242424}
 .pricing-card-cta{display:flex;justify-content:space-between;align-items:center;gap:.3rem;min-height:44px;padding:.45rem .6rem;border:1px solid var(--line);font-size:.8rem;font-weight:650;color:#111}
 .pricing-card-cta:hover{color:#2444c5;background:#eef1ff}
+.pricing-portfolio-link{display:inline-flex;min-height:44px;align-items:center;align-self:flex-start;gap:.3rem;font-size:.8rem;font-weight:650;line-height:1.25;color:#2444c5;text-decoration:underline;text-underline-offset:.15em}
+.pricing-portfolio-link svg{flex:none}
+.pricing-portfolio-link:hover{color:#111}
 .pricing-note{margin-top:1rem;max-width:50rem}
 .pricing-questions{display:grid;grid-template-columns:1fr 1.4fr;gap:2rem;margin-bottom:clamp(55px,9vw,115px)}
 .pricing-questions details{border-top:1px solid var(--line)}

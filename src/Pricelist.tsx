@@ -138,6 +138,7 @@ export default function Pricelist(){
                 </div>
                 <p>{t(p('Visual references only. Features depend on the agreed scope.','Contoh visual. Fitur mengikuti cakupan yang disepakati.'))}</p>
               </details>}
+              {g.id==='social'&&featured&&<a className="pricing-portfolio-link" href="/assets/daca-meta-ads-portfolio.webp" target="_blank" rel="noopener noreferrer" aria-label={t(p('View ad portfolio (opens in a new tab)','Lihat portofolio iklan (buka di tab baru)'))}>{t(p('View ad portfolio','Lihat portofolio iklan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
             </div>
           </li>;
