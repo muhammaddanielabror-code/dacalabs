@@ -14,7 +14,7 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
       <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
     </button>
-    <dialog ref={dialog} aria-label={label} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} style={{width:'min(96vw, 1200px)',maxWidth:'none',maxHeight:'92dvh',border:'1px solid #304165',borderRadius:8,padding:0,color:'#fff',background:'#111b39',boxShadow:'0 12px 70px #0009',overflow:'auto'}}>
+    <dialog ref={dialog} aria-label={label} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} style={{position:'fixed',inset:0,margin:'auto',width:'min(96vw, 1200px)',height:'fit-content',maxWidth:'none',maxHeight:'92dvh',border:'1px solid #304165',borderRadius:8,padding:0,color:'#fff',background:'#111b39',boxShadow:'0 12px 70px #0009',overflow:'auto'}}>
       <div style={{padding:6}}>
         <div style={{display:'flex',justifyContent:'flex-end',marginBottom:6}}>
           <button type="button" onClick={()=>dialog.current?.close()} aria-label={closeLabel} style={{display:'grid',placeItems:'center',width:44,height:44,border:'1px solid #66759a',borderRadius:4,color:'#fff',background:'#1b294b',cursor:'pointer'}}><X size={20} aria-hidden="true"/></button>
