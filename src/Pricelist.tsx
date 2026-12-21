@@ -45,7 +45,7 @@ const groups = [
 ];
 const highlights:Record<string,Pair> = {
   'Social Media Starter':p('Monthly Instagram management to keep your feed on-brand and your posts consistent.','Manajemen Instagram bulanan agar feed selaras dengan brand dan konten terbit konsisten.'),
-  'Social + Ads Growth':p('Includes IDR 2,000,000 in monthly Meta ad spend, Instagram and Meta Ads management, and 4 ad creative variations.','Termasuk Rp2 juta saldo iklan Meta per bulan, manajemen Instagram dan Meta Ads, serta 4 variasi materi iklan.'),
+  'Social + Ads Growth':p('Monthly Instagram management and Meta ads targeted to potential customers. Includes IDR 2,000,000 in monthly Meta ad spend.','Instagram dikelola tiap bulan dan iklan Meta ditargetkan ke calon pelanggan. Termasuk Rp2 juta saldo iklan Meta per bulan.'),
   'App Store release':p('Already have an iPhone app? We help submit it for Apple’s review.','Aplikasi iPhone sudah siap? Kami bantu ajukan untuk ditinjau Apple.'),
   'Google SEO Management':p('Keyword research, updates to priority pages, and monthly Google Search reporting.','Riset kata kunci, perbaikan halaman prioritas, dan laporan Google Search bulanan.'),
   'AI Search Optimization (ChatGPT)':p('Content improvements on up to two pages per month, plus checks in ChatGPT Search.','Perbaikan konten hingga dua halaman per bulan dan pemantauan di ChatGPT Search.'),
