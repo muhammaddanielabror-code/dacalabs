@@ -117,6 +117,10 @@ export default function Pricelist(){
               <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-growth-photo">
                 <img src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} width={1936} height={900} loading="lazy" decoding="async"/>
               </div>
+            ):g.id==='social'&&o.name[0]==='Custom Digital Strategy & Campaigns'?(
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo" style={{background:'#174bdc'}}>
+                <img src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} width={1840} height={855} loading="lazy" decoding="async"/>
+              </div>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
