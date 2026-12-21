@@ -121,3 +121,11 @@
 .pricing-starter-demo-links{display:flex;flex-wrap:wrap;column-gap:.9rem}
 .pricing-starter-demos p{font-size:.78rem;line-height:1.4;margin:.1rem 0 .65rem}
 .pricing-starter-demo-links a:focus-visible{outline:2px solid #2444c5;outline-offset:2px}
+
+/* Keep the three social catalogue artworks on the Custom artwork's canvas. */
+.pricing-art.pricing-art-social-catalog{aspect-ratio:1840 / 855;min-height:0}
+.pricing-art-social-starter{
+  background:
+    linear-gradient(180deg,#094ae1,#0b48de 21%,#053aba 36%,#0530a4 50%,#0932ad 64%,#0b32b5 79%,#0e35c6) left / 50% 100% no-repeat,
+    linear-gradient(180deg,#0a28aa,#1235ad 21%,#0736b1 36%,#0945c8 50%,#154ee0 64%,#0e3bbf 79%,#0734a8) right / 50% 100% no-repeat;
+}

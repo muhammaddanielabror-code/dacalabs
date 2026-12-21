@@ -44,8 +44,6 @@ const groups = [
   ],repair:{name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom}},
 ];
 const highlights:Record<string,Pair> = {
-  'Social Media Starter':p('Monthly Instagram management to keep your feed on-brand and your posts consistent.','Manajemen Instagram bulanan agar feed selaras dengan brand dan konten terbit konsisten.'),
-  'Social + Ads Growth':p('Instagram management and targeted Meta ads. Clients pay ad spend separately.','Manajemen Instagram dan iklan Meta tertarget. Saldo iklan dibayar terpisah oleh klien.'),
   'App Store release':p('Already have an iPhone app? We help submit it for Apple’s review.','Aplikasi iPhone sudah siap? Kami bantu ajukan untuk ditinjau Apple.'),
   'Google SEO Management':p('Keyword research, updates to priority pages, and monthly Google Search reporting.','Riset kata kunci, perbaikan halaman prioritas, dan laporan Google Search bulanan.'),
   'AI Search Optimization (ChatGPT)':p('Content improvements on up to two pages per month, plus checks in ChatGPT Search.','Perbaikan konten hingga dua halaman per bulan dan pemantauan di ChatGPT Search.'),
@@ -110,15 +108,15 @@ export default function Pricelist(){
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
             {g.id==='social'&&o.name[0]==='Social Media Starter'?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo">
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-social-starter">
                 <img src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} width={1600} height={900} loading="lazy" decoding="async"/>
               </div>
             ):g.id==='social'&&featured?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-growth-photo">
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo">
                 <img src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} width={1936} height={900} loading="lazy" decoding="async"/>
               </div>
             ):g.id==='social'&&o.name[0]==='Custom Digital Strategy & Campaigns'?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo" style={{background:'#174bdc'}}>
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" style={{background:'#174bdc'}}>
                 <img src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} width={1840} height={855} loading="lazy" decoding="async"/>
               </div>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
