@@ -36,8 +36,8 @@ function Website3DArtwork({lang}:{lang:Lang}){
       const offset=Math.max(-1,Math.min(1,((view*.55)-(top+height*.5))/(view*.37)));
       el.style.setProperty('--demo-turn',`${offset*12}deg`);
       el.style.setProperty('--demo-tilt',`${-offset*5}deg`);
-      el.style.setProperty('--demo-bank',`${offset*7}deg`);
-      el.style.setProperty('--demo-shift',`${offset*8}px`);
+      el.style.setProperty('--demo-bank',`${offset*2}deg`);
+      el.style.setProperty('--demo-shift',`${offset*5}px`);
     };
     const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
@@ -54,19 +54,15 @@ function Website3DArtwork({lang}:{lang:Lang}){
     };
   },[]);
   const id=lang==='id';
-  return <div className="pricing-art pricing-website-3d-art" ref={frame}>
-    <div className="pricing-website-3d-copy">
-      <strong>Website 3D</strong>
-      <span className="pricing-website-3d-hint"><ArrowDown size={12} aria-hidden="true"/>{id?'Scroll untuk mencoba':'Scroll to try'}</span>
+  const image='/assets/catalogue/website-3d-starter-citrus.webp';
+  return <div className="pricing-art pricing-website-3d-citrus" ref={frame}>
+    <img className="pricing-citrus-poster" src={image} alt={id?'Ilustrasi kampanye minuman citrus dengan kaleng dan irisan buah':'Citrus drink campaign illustration with a can and fruit slices'} width={1840} height={855} loading="lazy" decoding="async"/>
+    <div className="pricing-citrus-motion" aria-hidden="true">
+      <img src={image} alt="" width={1840} height={855} loading="lazy" decoding="async"/>
     </div>
-    <div className="pricing-website-3d-stage">
-      <div className="pricing-website-3d-screen">
-        <div className="pricing-website-3d-bar" aria-hidden="true"><i/><i/><i/><span>SOLE.</span></div>
-        <div className="pricing-website-3d-product">
-          <span aria-hidden="true">JORDAN</span>
-          <img src="/assets/catalogue/website-3d-jordan.webp" alt={id?'Mockup demo website sepatu Jordan':'Jordan sneaker website demo mockup'} width={640} height={372} loading="lazy" decoding="async"/>
-        </div>
-      </div>
+    <div className="pricing-citrus-copy">
+      <strong>WEBSITE 3D<br/>STARTER</strong>
+      <span className="pricing-citrus-cue">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>
     </div>
   </div>;
 }
