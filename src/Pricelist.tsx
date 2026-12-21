@@ -107,7 +107,11 @@ export default function Pricelist(){
           const starter=o.name[0]==='WhatsApp Chatbot Starter';
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
-            <PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>
+            {g.id==='social'&&o.name[0]==='Social Media Starter'?(
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo">
+                <img src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} width={1600} height={900} loading="lazy" decoding="async"/>
+              </div>
+            ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
               <h3>{t(o.name)}</h3>
