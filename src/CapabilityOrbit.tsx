@@ -4,7 +4,7 @@ import {ArrowLeft,ArrowRight,ArrowUpRight,Pause,Play} from 'lucide-react';
 import {services,p,type Lang,type Pair} from './content';
 function Node({i,angle,lang,open}:{i:number;angle:MotionValue<number>;lang:Lang;open:()=>void}){
  const a=useTransform(angle,v=>(v+i*72)*Math.PI/180),x=useTransform(a,v=>Math.cos(v)*182),y=useTransform(a,v=>Math.sin(v)*135),scale=useTransform(a,v=>.84+(Math.sin(v)+1)*.08),zIndex=useTransform(a,v=>Math.round(10+Math.sin(v)*5));
- return <motion.button className="eco-node" style={{x,y,scale,zIndex}} onClick={open} aria-label={services[i].title[lang==='en'?0:1]}><span className="eco-number">0{i+1}</span><span>{services[i].title[lang==='en'?0:1]}</span><ArrowUpRight size={17}/></motion.button>
+ return <motion.button className="eco-node" style={{x,y,scale,zIndex}} onClick={open} aria-label={services[i].title[lang==='en'?0:1]}><span className="eco-number">0{i+1}</span>{lang==='id'&&i===4?<span className="eco-node-title-id-systems"><span>Sistem Bisnis &amp;</span>{' '}<span>Transformasi Digital</span></span>:<span>{services[i].title[lang==='en'?0:1]}</span>}<ArrowUpRight size={17}/></motion.button>
 }
 function Clock({angle,running}:{angle:MotionValue<number>;running:boolean}){useAnimationFrame((_,d)=>{if(running)angle.set(angle.get()+Math.min(d,40)*.004)});return null}
 export default function CapabilityOrbit({lang,onOpen,blocked}:{lang:Lang;onOpen:(i:number)=>void;blocked:boolean}){
@@ -17,6 +17,7 @@ export default function CapabilityOrbit({lang,onOpen,blocked}:{lang:Lang;onOpen:
  const step=(dir:number)=>{setIndex(v=>(v+dir+5)%5);manual.set(manual.get()-dir*72);setPaused(true)};
  const open=(i:number)=>{if(dragged.current){dragged.current=false;return}setIndex(i);onOpen(i)};
  return <div ref={root} className="ecosystem" role="region" aria-label={t(p('Explore our capabilities','Jelajahi kapabilitas kami'))} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget as Element))setFocus(false)}} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}}}>
+ <style>{'@media(max-width:767px){.eco-node .eco-node-title-id-systems{display:block;font-size:17px;line-height:1.16;text-align:center}.eco-node .eco-node-title-id-systems>span{display:block;white-space:nowrap}}'}</style>
  <Clock angle={ambient} running={!paused&&!hover&&!focus&&!blocked&&!reduced&&visible&&inView}/>
  <div className="eco-stage" ref={stage} onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true)}} onPointerLeave={()=>{setHover(false);mx.set(0);my.set(0)}} onPointerMove={e=>{if(e.pointerType!=='mouse')return;const r=e.currentTarget.getBoundingClientRect();mx.set((e.clientX-r.left)/r.width*2-1);my.set((e.clientY-r.top)/r.height*2-1)}} onPointerDown={e=>{start.current=[e.clientX,e.clientY];dragged.current=false}} onPointerUp={e=>{if(start.current){const dx=e.clientX-start.current[0],dy=e.clientY-start.current[1];if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){dragged.current=true;step(dx<0?1:-1)}start.current=null}}} onPointerCancel={()=>start.current=null}>
  <div className="eco-scaler" style={{transform:`translate(-50%,-50%) scale(${size})`}}><motion.div className="eco-world" style={{rotateX:rx,rotateY:ry}}>
