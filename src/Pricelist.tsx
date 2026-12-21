@@ -33,7 +33,7 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "WhatsApp chatbot pilot": "09-chat-pilot",
   "Workflow automation": "10-automation",
   "Custom AI Agent Development": "18-custom-agent",
-  "Manage Meta Ads": "11-meta",
+  "Manage Meta Ads": "11-meta-v3",
   "Google Search Ads Management": "12-search",
   "Google SEO Management": "13-seo",
   "AI Search Optimization (ChatGPT)": "14-ai-search",
