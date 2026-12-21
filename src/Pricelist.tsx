@@ -22,7 +22,7 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
 }
 
 const catalogueArt: Readonly<Record<string,string>> = {
-  "Business landing page": "01-landing-v3",
+  "Business landing page": "01-landing-v4",
   "Company website": "02-company-v2",
   "Cinematic 3D Website Starter": "03-cinematic-starter",
   "Custom Cinematic 3D Website": "04-cinematic-custom",
@@ -152,7 +152,7 @@ export default function Pricelist(){
             ):g.id==='social'&&o.name[0]==='Custom Strategy & Campaigns'?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v3'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v3'?1724:1936} height={artwork==='01-landing-v3'?912:900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:1936} height={artwork==='01-landing-v4'?912:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
