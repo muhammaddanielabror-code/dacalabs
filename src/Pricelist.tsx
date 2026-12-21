@@ -1,9 +1,29 @@
-import {useEffect,useState} from 'react';
-import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2,X} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
 import {PriceArtwork} from './PriceArtwork';
 import {usd,usdRange} from './currency';
+
+function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width, height}:{
+  src:string; alt:string; label:string; closeLabel:string; className:string; width:number; height:number;
+}){
+  const dialog=useRef<HTMLDialogElement>(null);
+  return <>
+    <button type="button" className={className} aria-label={label} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()} style={{width:'100%',border:0,padding:0,cursor:'zoom-in'}}>
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
+      <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
+    </button>
+    <dialog ref={dialog} aria-label={label} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} style={{width:'min(96vw, 1200px)',maxWidth:'none',maxHeight:'92dvh',border:'1px solid #304165',borderRadius:8,padding:0,color:'#fff',background:'#111b39',boxShadow:'0 12px 70px #0009',overflow:'auto'}}>
+      <div style={{padding:6}}>
+        <div style={{display:'flex',justifyContent:'flex-end',marginBottom:6}}>
+          <button type="button" onClick={()=>dialog.current?.close()} aria-label={closeLabel} style={{display:'grid',placeItems:'center',width:44,height:44,border:'1px solid #66759a',borderRadius:4,color:'#fff',background:'#1b294b',cursor:'pointer'}}><X size={20} aria-hidden="true"/></button>
+        </div>
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={{display:'block',width:'100%',height:'auto',maxHeight:'calc(92dvh - 70px)',objectFit:'contain'}}/>
+      </div>
+    </dialog>
+  </>;
+}
 
 type Offer = {name:Pair; detail:Pair; price:Pair};
 const offer=(name:Pair,detail:Pair,en:string,id=en):Offer=>({name,detail,price:p(en,id)});
@@ -108,15 +128,9 @@ export default function Pricelist(){
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
             {g.id==='social'&&o.name[0]==='Social Media Starter'?(
-              <a className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-social-starter" href={`/assets/social-media-starter-${lang}.webp`} target="_blank" rel="noopener noreferrer" aria-label={t(p('View full-size image in a new tab: ','Lihat gambar ukuran penuh di tab baru: '))+t(o.name)}>
-                <img src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} width={1600} height={900} loading="lazy" decoding="async"/>
-                <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
-              </a>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-social-starter" src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1600} height={900}/>
             ):g.id==='social'&&featured?(
-              <a className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" href={`/assets/social-ads-growth-wide-${lang}.webp`} target="_blank" rel="noopener noreferrer" aria-label={t(p('View full-size image in a new tab: ','Lihat gambar ukuran penuh di tab baru: '))+t(o.name)}>
-                <img src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} width={1936} height={900} loading="lazy" decoding="async"/>
-                <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
-              </a>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
             ):g.id==='social'&&o.name[0]==='Custom Digital Strategy & Campaigns'?(
               <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" style={{background:'#174bdc'}}>
                 <img src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} width={1840} height={855} loading="lazy" decoding="async"/>
