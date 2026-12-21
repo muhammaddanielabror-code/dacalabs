@@ -14,19 +14,15 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
       <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
     </button>
-    <dialog ref={dialog} aria-label={label} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} style={{position:'fixed',inset:0,margin:'auto',width:'min(96vw, 1200px)',height:'fit-content',maxWidth:'none',maxHeight:'92dvh',border:'1px solid #304165',borderRadius:8,padding:0,color:'#fff',background:'#111b39',boxShadow:'0 12px 70px #0009',overflow:'auto'}}>
-      <div style={{padding:6}}>
-        <div style={{display:'flex',justifyContent:'flex-end',marginBottom:6}}>
-          <button type="button" onClick={()=>dialog.current?.close()} aria-label={closeLabel} style={{display:'grid',placeItems:'center',width:44,height:44,border:'1px solid #66759a',borderRadius:4,color:'#fff',background:'#1b294b',cursor:'pointer'}}><X size={20} aria-hidden="true"/></button>
-        </div>
-        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={{display:'block',width:'100%',height:'auto',maxHeight:'calc(92dvh - 70px)',objectFit:'contain'}}/>
-      </div>
+    <dialog ref={dialog} aria-label={label} onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}} style={{position:'fixed',inset:0,margin:'auto',width:`min(96vw, 1500px, ${90*width/height}dvh)`,height:'fit-content',maxWidth:'none',maxHeight:'none',background:'transparent',border:0,padding:0,color:'#fff',overflow:'visible'}}>
+      <button type="button" onClick={()=>dialog.current?.close()} aria-label={closeLabel} style={{position:'absolute',top:8,right:8,zIndex:1,display:'grid',placeItems:'center',width:44,height:44,padding:0,border:'1px solid rgba(255,255,255,.35)',borderRadius:'50%',color:'#fff',background:'rgba(0,0,0,.78)',cursor:'pointer'}}><X size={22} aria-hidden="true"/></button>
+      <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" style={{display:'block',width:'100%',height:'auto'}}/>
     </dialog>
   </>;
 }
 
 const catalogueArt: Readonly<Record<string,string>> = {
-  "Business landing page": "01-landing-v2",
+  "Business landing page": "01-landing-v3",
   "Company website": "02-company",
   "Cinematic 3D Website Starter": "03-cinematic-starter",
   "Custom Cinematic 3D Website": "04-cinematic-custom",
@@ -156,7 +152,7 @@ export default function Pricelist(){
             ):g.id==='social'&&o.name[0]==='Custom Strategy & Campaigns'?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background="#11245d" src={`/assets/catalogue/${artwork}-${lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v3'?'#081021':'#11245d'} src={`/assets/catalogue/${artwork}-${lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v3'?1724:1936} height={artwork==='01-landing-v3'?912:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
