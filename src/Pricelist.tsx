@@ -21,10 +21,59 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
   </>;
 }
 
+function Website3DArtwork({lang}:{lang:Lang}){
+  const frame=useRef<HTMLDivElement>(null);
+  useEffect(()=>{
+    const el=frame.current;
+    if(!el)return;
+    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+    let visible=false, raf=0;
+    const paint=()=>{
+      raf=0;
+      if(!visible||motion.matches)return;
+      const {top,height}=el.getBoundingClientRect();
+      const view=window.innerHeight;
+      const offset=Math.max(-1,Math.min(1,((view*.55)-(top+height*.5))/(view*.37)));
+      el.style.setProperty('--demo-turn',`${offset*12}deg`);
+      el.style.setProperty('--demo-tilt',`${-offset*5}deg`);
+      el.style.setProperty('--demo-bank',`${offset*7}deg`);
+      el.style.setProperty('--demo-shift',`${offset*8}px`);
+    };
+    const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
+    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
+    observer.observe(el);
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    motion.addEventListener('change',schedule);
+    return ()=>{
+      observer.disconnect();
+      window.removeEventListener('scroll',schedule);
+      window.removeEventListener('resize',schedule);
+      motion.removeEventListener('change',schedule);
+      window.cancelAnimationFrame(raf);
+    };
+  },[]);
+  const id=lang==='id';
+  return <div className="pricing-art pricing-website-3d-art" ref={frame}>
+    <div className="pricing-website-3d-copy">
+      <strong>Website 3D</strong>
+      <span className="pricing-website-3d-hint"><ArrowDown size={12} aria-hidden="true"/>{id?'Scroll untuk mencoba':'Scroll to try'}</span>
+    </div>
+    <div className="pricing-website-3d-stage">
+      <div className="pricing-website-3d-screen">
+        <div className="pricing-website-3d-bar" aria-hidden="true"><i/><i/><i/><span>SOLE.</span></div>
+        <div className="pricing-website-3d-product">
+          <span aria-hidden="true">JORDAN</span>
+          <img src="/assets/catalogue/website-3d-jordan.webp" alt={id?'Mockup demo website sepatu Jordan':'Jordan sneaker website demo mockup'} width={640} height={372} loading="lazy" decoding="async"/>
+        </div>
+      </div>
+    </div>
+  </div>;
+}
+
 const catalogueArt: Readonly<Record<string,string>> = {
   "Business landing page": "01-landing-v4",
   "Company website": "02-company-v2",
-  "Cinematic 3D Website Starter": "03-cinematic-starter",
   "Premium Cinematic 3D Website": "04-cinematic-premium",
   "POS setup": "05-pos",
   "Google Play release": "06-play",
@@ -151,6 +200,8 @@ export default function Pricelist(){
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
             ):g.id==='social'&&o.name[0]==='Custom Strategy & Campaigns'?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
+            ):o.name[0]==='Cinematic 3D Website Starter'?(
+              <Website3DArtwork lang={lang}/>
             ):artwork?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${artwork==='12-search-v2'?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:1936} height={artwork==='01-landing-v4'?912:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
