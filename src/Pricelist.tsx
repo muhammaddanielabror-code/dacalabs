@@ -26,7 +26,7 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
 }
 
 const catalogueArt: Readonly<Record<string,string>> = {
-  "Business landing page": "01-landing",
+  "Business landing page": "01-landing-v2",
   "Company website": "02-company",
   "Cinematic 3D Website Starter": "03-cinematic-starter",
   "Custom Cinematic 3D Website": "04-cinematic-custom",
