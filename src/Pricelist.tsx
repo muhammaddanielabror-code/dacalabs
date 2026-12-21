@@ -44,7 +44,7 @@ const groups = [
   ],repair:{name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom}},
 ];
 const highlights:Record<string,Pair> = {
-  'Social Media Starter':p('Monthly Instagram management to keep your feed polished and your content publishing consistently.','Manajemen Instagram bulanan agar feed rapi dan konten terbit konsisten.'),
+  'Social Media Starter':p('Monthly Instagram management to keep your feed on-brand and your posts consistent.','Manajemen Instagram bulanan agar feed selaras dengan brand dan konten terbit konsisten.'),
   'Social + Ads Growth':p('Monthly Instagram management, including content creation, 4 ad creative variations, and Meta Ads management. Ad spend is separate.','Manajemen Instagram bulanan, termasuk produksi konten, 4 variasi materi iklan, dan pengelolaan Meta Ads. Saldo iklan terpisah.'),
   'App Store release':p('Already have an iPhone app? We help submit it for Apple’s review.','Aplikasi iPhone sudah siap? Kami bantu ajukan untuk ditinjau Apple.'),
   'Google SEO Management':p('Keyword research, updates to priority pages, and monthly Google Search reporting.','Riset kata kunci, perbaikan halaman prioritas, dan laporan Google Search bulanan.'),
