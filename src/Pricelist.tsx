@@ -25,7 +25,7 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "Business landing page": "01-landing-v4",
   "Company website": "02-company-v2",
   "Cinematic 3D Website Starter": "03-cinematic-starter",
-  "Custom Cinematic 3D Website": "04-cinematic-custom",
+  "Premium Cinematic 3D Website": "04-cinematic-premium",
   "POS setup": "05-pos",
   "Google Play release": "06-play",
   "App Store release": "07-ios",
@@ -50,7 +50,7 @@ const groups = [
     offer(p('Business landing page','Landing Page Bisnis'),p('One responsive page with a WhatsApp or inquiry CTA.','Satu halaman responsif dengan tombol WhatsApp atau formulir.'),usd(3_500_000),'Rp3,5 juta'),
     offer(p('Company website','Website Perusahaan'),p('The base package includes up to 5 custom pages for your company profile, services, and portfolio. Need more pages? We tailor the scope and quote to the number of pages and features you need.','Paket dasar mencakup hingga 5 halaman kustom untuk profil perusahaan, layanan, dan portofolio. Jika butuh lebih dari 5 halaman, cakupan dan penawaran disesuaikan dengan jumlah halaman dan fitur yang dibutuhkan.'),'From '+usd(7_500_000),'Mulai Rp7,5 juta'),
     offer(p('Cinematic 3D Website Starter','Website Cinematic 3D Starter'),p('Showcase one product or campaign on a landing page with one main 3D scene that responds to scrolling. The page is designed to stay lightweight on phones. We agree on the scope before work starts.','Tampilkan satu produk atau kampanye di satu landing page, dengan satu adegan 3D utama yang bergerak saat halaman digulir. Tampilannya dirancang agar tetap ringan di HP. Cakupan disepakati sebelum mulai.'),'From '+usd(9_000_000),'Mulai Rp9 juta'),
-    offer(p('Custom Cinematic 3D Website','Website Cinematic 3D Custom'),p('Give visitors more than a visual tour: help them compare before and after, explore materials, or estimate a budget. The story may use multiple 3D scenes or bespoke assets. Interactive tools are scoped separately. Complex builds can reach '+usd(50_000_000)+' depending on the number of pages, scenes and assets.','Bantu calon pelanggan melihat perbandingan sebelum dan sesudah, mencoba pilihan material, atau menghitung kisaran biaya. Alur visualnya bisa memakai beberapa adegan 3D atau aset 3D khusus. Fitur interaktif disepakati sesuai proyek. Proyek kompleks bisa mencapai Rp50 juta, tergantung jumlah halaman, adegan, dan aset.'),'From '+usd(18_000_000),'Mulai Rp18 juta'),
+    offer(p('Premium Cinematic 3D Website','Website Cinematic 3D Premium'),p('Give visitors more than a visual tour: help them compare before and after, explore materials, or estimate a budget. The story may use multiple 3D scenes or bespoke assets. Interactive tools are scoped separately. Complex builds can reach '+usd(50_000_000)+' depending on the number of pages, scenes and assets.','Bantu calon pelanggan melihat perbandingan sebelum dan sesudah, mencoba pilihan material, atau menghitung kisaran biaya. Alur visualnya bisa memakai beberapa adegan 3D atau aset 3D khusus. Fitur interaktif disepakati sesuai proyek. Proyek kompleks bisa mencapai Rp50 juta, tergantung jumlah halaman, adegan, dan aset.'),'From '+usd(12_000_000),'Mulai Rp12 juta'),
     offer(p('POS setup','Setup POS Kasir'),p('Configure a ready-made POS for one outlet. License and hardware are separate.','Konfigurasi aplikasi POS siap pakai untuk satu outlet. Lisensi dan perangkat terpisah.'),'From '+usd(2_500_000)+' / outlet','Mulai Rp2,5 juta / outlet'),
     {name:p('Custom POS development','Pembuatan POS Kasir Kustom'),detail:p('A cashier system tailored to outlets, inventory, reporting and integrations.','Sistem kasir sesuai kebutuhan outlet, stok, laporan, dan integrasi.'),price:custom},
     {name:p('Mobile app development','Pembuatan Aplikasi Mobile'),detail:p('Android or iOS development based on the features and integrations you need.','Pembuatan aplikasi Android atau iOS sesuai fitur dan integrasi yang dibutuhkan.'),price:custom},
@@ -174,7 +174,7 @@ export default function Pricelist(){
                 </div>
                 <p>{t(p('Visual references only. Features depend on the agreed scope.','Contoh visual. Fitur mengikuti cakupan yang disepakati.'))}</p>
               </details>}
-              {o.name[0]==='Custom Cinematic 3D Website'&&<details className="pricing-card-details">
+              {o.name[0]==='Premium Cinematic 3D Website'&&<details className="pricing-card-details">
                 <summary>{t(p('Project brief guide','Panduan kirim brief'))}</summary>
                 <p>{t(p('Share a website or demo you like and tell us what product or service you want to showcase. We’ll design the visual story, 3D scenes, and interactions around your brand.','Kirim referensi website atau demo yang kamu suka dan ceritakan produk atau layanan yang ingin ditampilkan. Kami rancang alur visual, adegan 3D, dan interaksinya khusus untuk brand kamu.'))}</p>
               </details>}
