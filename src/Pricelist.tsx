@@ -87,7 +87,6 @@ function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean})
         <img className="pricing-perfume-cap" src={productDemoAssets+'website-3d-sauvage-cutout.webp'} alt="" aria-hidden="true" width={420} height={840} loading="lazy" decoding="async"/>
       </div>:<img src={productDemoAssets+'website-3d-zelu-cutout.webp'} alt={id?'Kaleng Zelu dan elemen citrus':'Zelu can and citrus elements'} width={500} height={750} loading="lazy" decoding="async"/>}
     </div>
-    {premium&&<span className="pricing-campaign-concept" title={id?'Ilustrasi konsep, bukan proyek klien Dior.':'Concept illustration, not client work for Dior.'}>{id?'Contoh visual':'Visual concept'}</span>}
   </div>;
 }
 
