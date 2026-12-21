@@ -5,12 +5,12 @@ import './Pricelist.css';
 import {PriceArtwork} from './PriceArtwork';
 import {usd,usdRange} from './currency';
 
-function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width, height}:{
-  src:string; alt:string; label:string; closeLabel:string; className:string; width:number; height:number;
+function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width, height, background}:{
+  src:string; alt:string; label:string; closeLabel:string; className:string; width:number; height:number; background?:string;
 }){
   const dialog=useRef<HTMLDialogElement>(null);
   return <>
-    <button type="button" className={className} aria-label={label} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()} style={{width:'100%',border:0,padding:0,cursor:'zoom-in'}}>
+    <button type="button" className={className} aria-label={label} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()} style={{width:'100%',border:0,padding:0,cursor:'zoom-in',background}}>
       <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async"/>
       <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
     </button>
@@ -132,9 +132,7 @@ export default function Pricelist(){
             ):g.id==='social'&&featured?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
             ):g.id==='social'&&o.name[0]==='Custom Digital Strategy & Campaigns'?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" style={{background:'#174bdc'}}>
-                <img src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} width={1840} height={855} loading="lazy" decoding="async"/>
-              </div>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
