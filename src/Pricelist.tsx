@@ -25,6 +25,26 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
   </>;
 }
 
+const catalogueArt: Readonly<Record<string,string>> = {
+  "Business landing page": "01-landing",
+  "Company website": "02-company",
+  "Cinematic 3D Website Starter": "03-cinematic-starter",
+  "Custom Cinematic 3D Website": "04-cinematic-custom",
+  "POS setup": "05-pos",
+  "Google Play release": "06-play",
+  "App Store release": "07-ios",
+  "WhatsApp Chatbot Starter": "08-chat-starter",
+  "WhatsApp chatbot pilot": "09-chat-pilot",
+  "Workflow automation": "10-automation",
+  "Manage Meta Ads": "11-meta",
+  "Google Search Ads Management": "12-search",
+  "Google SEO Management": "13-seo",
+  "AI Search Optimization (ChatGPT)": "14-ai-search",
+  "Website Security Check": "15-web-safety",
+  "Web & API Access Assessment": "16-access",
+  "Business Application Security Assessment": "17-business-security"
+};
+
 type Offer = {name:Pair; detail:Pair; price:Pair};
 const offer=(name:Pair,detail:Pair,en:string,id=en):Offer=>({name,detail,price:p(en,id)});
 const custom=p('Request a quote','Minta penawaran');
@@ -124,6 +144,7 @@ export default function Pricelist(){
   const href=(name?:Pair)=>'https://wa.me/6285143405661?text='+encodeURIComponent(name?t(p('Hello DACA Labs, I’d like to discuss '+name[0]+'.','Halo DACA Labs, saya ingin tanya tentang '+name[1]+'.')):t(p('Hello DACA Labs, I’d like help choosing a service.','Halo DACA Labs, saya ingin dibantu memilih layanan.')));
   const renderOffers=(g:(typeof groups)[number],start=0,end=g.offers.length)=><ul className="pricing-list">{g.offers.slice(start,end).map((o,idx)=>{
           const j=start+idx;
+          const artwork=catalogueArt[o.name[0]];
           const starter=o.name[0]==='WhatsApp Chatbot Starter';
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
@@ -133,6 +154,8 @@ export default function Pricelist(){
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
             ):g.id==='social'&&o.name[0]==='Custom Strategy & Campaigns'?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
+            ):artwork?(
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background="#11245d" src={`/assets/catalogue/${artwork}-${lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1936} height={900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
