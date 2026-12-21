@@ -130,57 +130,27 @@
     linear-gradient(180deg,#0a28aa,#1235ad 21%,#0736b1 36%,#0945c8 50%,#154ee0 64%,#0e3bbf 79%,#0734a8) right / 50% 100% no-repeat;
 }
 
-/* Catalog demo: scroll moves the screen and shoe, not the card copy. */
-.pricing-art.pricing-website-3d-art{
-  aspect-ratio:1840/855;min-height:0;container-type:inline-size;
-  grid-template-columns:42% 58%;place-items:stretch;align-items:center;
-  background:radial-gradient(ellipse at 77% 53%,#20365e,#101b32 54%,#0b1326 100%);
-  color:#f8f8fb;
-}
-.pricing-website-3d-copy{position:relative;z-index:1;min-width:0;padding-left:12%}
-.pricing-website-3d-copy strong{display:block;font-size:clamp(15px,7.2cqi,40px);line-height:.98;letter-spacing:-.07em;font-weight:800}
-.pricing-website-3d-hint{display:flex;align-items:center;gap:3px;margin-top:7px;color:#f3d779;font-size:clamp(9px,3.05cqi,13px);line-height:1.15}
-.pricing-website-3d-hint svg{width:11px;height:11px;flex:none}
-.pricing-website-3d-stage{perspective:520px;padding:7% 10% 7% 5%;min-width:0}
-.pricing-website-3d-screen{overflow:hidden;border:1px solid #637ca3;border-radius:6px;background:#151a24;box-shadow:0 13px 26px #020611a8;transform:rotateY(var(--demo-turn,-7deg)) rotateX(var(--demo-tilt,3deg))}
-.pricing-website-3d-bar{height:clamp(8px,3.5cqi,16px);display:flex;align-items:center;gap:3px;padding:0 5px;background:#263550;color:#d9e2fa}
-.pricing-website-3d-bar i{width:3px;height:3px;border-radius:50%;background:#aebddb}
-.pricing-website-3d-bar span{margin-left:auto;font-size:clamp(5px,2cqi,9px);font-weight:800;letter-spacing:.12em}
-.pricing-website-3d-product{display:grid;place-items:center;aspect-ratio:1.62;position:relative;background:radial-gradient(ellipse at 57% 54%,#5a2e38,#161924 68%)}
-.pricing-website-3d-product span{position:absolute;color:#fff3;font-size:clamp(19px,9cqi,46px);letter-spacing:-.07em;font-weight:900}
-.pricing-website-3d-product img{position:relative;display:block;width:100%;height:auto;transform:translateX(var(--demo-shift,-3px)) rotate(var(--demo-bank,-3deg));filter:drop-shadow(0 5px 6px #0008)}
-@media(prefers-reduced-motion:reduce){.pricing-website-3d-screen,.pricing-website-3d-product img{transform:none}.pricing-website-3d-hint{display:none}}
-
-/* Premium: one localized before/after illustration, distinct from Starter. */
-.pricing-art.pricing-premium-3d{aspect-ratio:1840/855;min-height:0;container-type:inline-size;grid-template-columns:40% 60%;place-items:stretch;align-items:center;background:radial-gradient(ellipse at 69% 40%,#423329,#211d25 57%,#15141c);color:#fff8ec}
-.pricing-premium-3d-copy{padding-left:12%;z-index:1;min-width:0}
-.pricing-premium-3d-copy>span{display:block;font-size:clamp(7px,2.6cqi,11px);letter-spacing:.13em;color:#f6cd9a;font-weight:650}
-.pricing-premium-3d-copy strong{display:block;font-size:clamp(12px,6.1cqi,33px);letter-spacing:-.065em;line-height:.98;margin:.2em 0}
-.pricing-premium-3d-copy small{display:block;font-size:clamp(8px,2.65cqi,12px);color:#eee0cf;line-height:1.16}
-.pricing-premium-3d-stage{min-width:0;perspective:520px;padding:3% 8% 3% 1%}
-.pricing-premium-3d-screen{border:1px solid #978070;border-radius:5px;overflow:hidden;transform:rotateY(var(--premium-tilt,-4deg));box-shadow:0 12px 25px #08060d9c}
-.pricing-premium-3d-bar{display:flex;justify-content:space-between;background:#211c24;color:#f4ddc0;padding:2px 5px;font-weight:700;font-size:clamp(5px,1.85cqi,9px);letter-spacing:.13em}
-.pricing-premium-3d-scene{position:relative;aspect-ratio:360/196;overflow:hidden;background:#15243d}
-.pricing-premium-3d-scene svg{display:block;width:100%;height:100%;position:absolute;inset:0}
-.pricing-premium-3d-finish{clip-path:inset(0 var(--premium-wipe,45%) 0 0)}
-.pricing-premium-3d-progress{height:1px;margin:6px 4px 0;background:#fff4}
-.pricing-premium-3d-progress i{display:block;height:1px;width:var(--premium-phase,55%);background:#f6cd9a}
-@media(prefers-reduced-motion:reduce){.pricing-premium-3d-screen{transform:none}.pricing-premium-3d-finish{clip-path:inset(0 42% 0 0)}.pricing-premium-3d-progress,.pricing-premium-3d-copy small{display:none}}
-
-/* Starter citrus: preserve the approved poster layout and keep live copy fixed. */
-.pricing-art.pricing-website-3d-citrus{isolation:isolate;display:block;aspect-ratio:1840/855;min-height:0;container-type:inline-size;background:#032d21;color:#fff}
-.pricing-website-3d-citrus .pricing-citrus-poster,.pricing-citrus-motion,.pricing-citrus-motion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pricing-citrus-motion{overflow:hidden;mask-image:linear-gradient(90deg,transparent 42%,#000 49%);pointer-events:none}
-.pricing-citrus-motion img{transform:translateX(var(--demo-shift,0px)) rotate(var(--demo-bank,0deg)) scale(1.13);transform-origin:70% 52%}
-.pricing-citrus-copy{position:absolute;z-index:1;left:8%;top:29%;white-space:nowrap;pointer-events:none;text-shadow:0 1px 3px #032d214f}
-.pricing-citrus-copy strong{display:block;font-size:6.28cqi;line-height:.96;font-weight:800;letter-spacing:-.04em}
-.pricing-citrus-cue{display:block;margin-top:2.35cqi;font-size:3.12cqi;line-height:1.18;font-weight:690}
-@media(prefers-reduced-motion:reduce){.pricing-citrus-motion,.pricing-citrus-cue{display:none}}
-
-/* Premium: keep the approved local-language poster and animate only the right side. */
-.pricing-art.pricing-sauvage-art{position:relative;display:block;aspect-ratio:1840/855;min-height:0;container-type:inline-size;background:#070f31;color:#fff}
-.pricing-sauvage-art .pricing-sauvage-poster,.pricing-sauvage-motion,.pricing-sauvage-motion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pricing-sauvage-motion{overflow:hidden;mask-image:linear-gradient(90deg,transparent 56%,#000 67%);pointer-events:none}
-.pricing-sauvage-motion img{transform:translateX(var(--premium-shift,0px)) rotate(var(--premium-angle,0deg)) scale(var(--premium-scale,1));transform-origin:73% 52%}
-.pricing-sauvage-label{position:absolute;z-index:1;bottom:6%;left:8%;padding:2px 4px;border:1px solid #ffffff69;border-radius:3px;color:#edf2ff;background:#050e2a;font-size:clamp(8px,2.65cqi,12px);line-height:1.15}
-@media(prefers-reduced-motion:reduce){.pricing-sauvage-motion{display:none}}
+/* Layered scroll artwork for the two Website 3D offers. */
+.pricing-art.pricing-scroll-campaign{position:relative;isolation:isolate;display:block;aspect-ratio:1840/855;min-height:0;container-type:inline-size;color:#fff;--campaign-burst:0;--campaign-trail:0;--campaign-turn:-13deg;--campaign-bank:6deg;--campaign-lift:0%;background:#081b25}
+.pricing-scroll-campaign.pricing-campaign-citrus{background:radial-gradient(ellipse at 92% 26%,#fff46c 0%,#ead63b 27%,transparent 57%),linear-gradient(110deg,#04281d 26%,#1b4126 39%,#759037 65%,#d5d83e 100%)}
+.pricing-scroll-campaign.pricing-campaign-premium{background:radial-gradient(ellipse at var(--campaign-light,60%) 67%,#184db5 0%,transparent 61%),linear-gradient(115deg,#040817 23%,#071a4f 62%,#052a91 100%)}
+.pricing-campaign-copy{position:absolute;top:30%;left:8%;z-index:3;pointer-events:none;text-shadow:0 1px 3px #0003}
+.pricing-campaign-copy strong{display:block;white-space:nowrap;font-weight:850;font-size:6.28cqi;line-height:.96;letter-spacing:-.045em}
+.pricing-campaign-premium .pricing-campaign-copy strong{font-size:5.75cqi}
+.pricing-campaign-copy>span{display:block;margin-top:2.4cqi;font-weight:680;font-size:3.06cqi;line-height:1.18}
+.pricing-campaign-premium .pricing-campaign-copy>span{font-size:2.92cqi}
+.pricing-campaign-elements{position:absolute;inset:0;z-index:1;pointer-events:none}
+.pricing-campaign-object{position:absolute;z-index:2;top:50%;left:70%;width:27%;height:90%;display:grid;place-items:center;transform:translate(-50%,calc(-50% + var(--campaign-lift))) perspective(320px) rotateY(var(--campaign-turn)) rotateZ(var(--campaign-bank));transform-origin:center;pointer-events:none}
+.pricing-campaign-premium .pricing-campaign-object{left:74%;width:22%;height:84%}
+.pricing-campaign-object img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px #16251b62)}
+.pricing-campaign-premium .pricing-campaign-object img{filter:drop-shadow(0 7px 5px #02071aa0)}
+.pricing-campaign-fruit{position:absolute;top:49%;left:70%;width:15%;aspect-ratio:1;background-image:url('/assets/catalogue/website-3d-citrus-atlas.webp');background-size:200% 200%;background-repeat:no-repeat;opacity:calc(var(--arrival,var(--campaign-burst)) * 1.45);transform:translate(calc(-50% + var(--arrival,var(--campaign-burst)) * var(--dx)),calc(-50% + var(--arrival,var(--campaign-burst)) * var(--dy))) rotate(calc(var(--arrival,var(--campaign-burst)) * var(--rot))) scale(calc(.35 + var(--arrival,var(--campaign-burst)) * .65));filter:drop-shadow(0 2px 2px #14240c47)}
+.pricing-campaign-lime{background-position:0 0;--dx:-18cqi;--dy:2cqi;--rot:-16deg}
+.pricing-campaign-orange{background-position:100% 0;--dx:16cqi;--dy:-7cqi;--rot:15deg}
+.pricing-campaign-wedge{background-position:0 100%;--arrival:var(--campaign-trail);--dx:-11cqi;--dy:13cqi;--rot:32deg}
+.pricing-campaign-leaf{background-position:100% 100%;--arrival:var(--campaign-trail);--dx:10.5cqi;--dy:-16cqi;--rot:22deg;width:12%}
+.pricing-campaign-silk{position:absolute;left:59%;top:33%;width:55%;height:38%;border-radius:50%;opacity:calc(var(--campaign-burst) * .94);background:linear-gradient(168deg,transparent 35%,#00113e 38%,#4475cb 42%,#153470 47%,#071533 56%,#315b9b 61%,#0b1e57 66%,transparent 70%);transform:translate(calc(var(--campaign-burst)*-7cqi),calc(var(--campaign-burst)*-9cqi)) rotate(-21deg);filter:drop-shadow(0 3px 8px #020722a0)}
+.pricing-campaign-silk-bottom{opacity:calc(var(--campaign-trail) * .85);top:52%;left:59%;transform:translate(calc(var(--campaign-trail)*-5cqi),calc(var(--campaign-trail)*10cqi)) rotate(22deg) scaleX(1.14)}
+.pricing-campaign-glow{position:absolute;inset:1% 0 0 42%;background:radial-gradient(ellipse at var(--campaign-light,55%) 57%,#526ef08a,transparent 55%);opacity:var(--campaign-burst);mix-blend-mode:screen}
+.pricing-campaign-concept{position:absolute;z-index:3;bottom:6%;left:8%;padding:2px 4px;border:1px solid #ffffff69;border-radius:3px;color:#edf2ff;background:#050e2a;font-size:clamp(8px,2.65cqi,12px);line-height:1.15}
+@media(prefers-reduced-motion:reduce){.pricing-art.pricing-scroll-campaign{--campaign-burst:1!important;--campaign-trail:1!important;--campaign-light:58%!important}.pricing-campaign-object{transform:translate(-50%,-50%)}.pricing-campaign-scroll-hint{display:none!important}}

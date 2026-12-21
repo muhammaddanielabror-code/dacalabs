@@ -21,53 +21,10 @@ function ExpandableSocialArtwork({src, alt, label, closeLabel, className, width,
   </>;
 }
 
-function Website3DArtwork({lang}:{lang:Lang}){
-  const frame=useRef<HTMLDivElement>(null);
-  useEffect(()=>{
-    const el=frame.current;
-    if(!el)return;
-    const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let visible=false, raf=0;
-    const paint=()=>{
-      raf=0;
-      if(!visible||motion.matches)return;
-      const {top,height}=el.getBoundingClientRect();
-      const view=window.innerHeight;
-      const offset=Math.max(-1,Math.min(1,((view*.55)-(top+height*.5))/(view*.37)));
-      el.style.setProperty('--demo-turn',`${offset*12}deg`);
-      el.style.setProperty('--demo-tilt',`${-offset*5}deg`);
-      el.style.setProperty('--demo-bank',`${offset*2}deg`);
-      el.style.setProperty('--demo-shift',`${offset*5}px`);
-    };
-    const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
-    const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
-    observer.observe(el);
-    window.addEventListener('scroll',schedule,{passive:true});
-    window.addEventListener('resize',schedule);
-    motion.addEventListener('change',schedule);
-    return ()=>{
-      observer.disconnect();
-      window.removeEventListener('scroll',schedule);
-      window.removeEventListener('resize',schedule);
-      motion.removeEventListener('change',schedule);
-      window.cancelAnimationFrame(raf);
-    };
-  },[]);
-  const id=lang==='id';
-  const image='/assets/catalogue/website-3d-starter-citrus.webp';
-  return <div className="pricing-art pricing-website-3d-citrus" ref={frame}>
-    <img className="pricing-citrus-poster" src={image} alt={id?'Ilustrasi kampanye minuman citrus dengan kaleng dan irisan buah':'Citrus drink campaign illustration with a can and fruit slices'} width={1840} height={855} loading="lazy" decoding="async"/>
-    <div className="pricing-citrus-motion" aria-hidden="true">
-      <img src={image} alt="" width={1840} height={855} loading="lazy" decoding="async"/>
-    </div>
-    <div className="pricing-citrus-copy">
-      <strong>WEBSITE 3D<br/>STARTER</strong>
-      <span className="pricing-citrus-cue">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>
-    </div>
-  </div>;
-}
-
-function Website3DPremiumArtwork({lang}:{lang:Lang}){
+const productDemoAssets='/assets/catalogue/';
+const clampDemo=(x:number)=>Math.min(1,Math.max(0,x));
+const easeDemo=(x:number)=>x*x*(3-2*x);
+function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean}){
   const frame=useRef<HTMLDivElement>(null);
   useEffect(()=>{
     const el=frame.current;
@@ -78,11 +35,17 @@ function Website3DPremiumArtwork({lang}:{lang:Lang}){
       raf=0;
       if(!visible||motion.matches)return;
       const {top,height}=el.getBoundingClientRect();
-      const view=window.innerHeight;
-      const offset=Math.max(-1,Math.min(1,(view*.56-top-height*.5)/(view*.38)));
-      el.style.setProperty('--premium-shift',`${offset*4}px`);
-      el.style.setProperty('--premium-angle',`${offset*1.35}deg`);
-      el.style.setProperty('--premium-scale',`${1.035+Math.abs(offset)*.055}`);
+      const viewport=window.innerHeight;
+      const progress=clampDemo((viewport*.77-top-height*.5)/(viewport*.37));
+      const tilt=easeDemo(clampDemo(progress/.76));
+      const burst=easeDemo(clampDemo((progress-.24)/.55));
+      const trail=easeDemo(clampDemo((progress-.37)/.49));
+      el.style.setProperty('--campaign-turn',`${-13+tilt*27}deg`);
+      el.style.setProperty('--campaign-bank',`${6-tilt*13}deg`);
+      el.style.setProperty('--campaign-lift',`${tilt*-5}%`);
+      el.style.setProperty('--campaign-burst',String(burst));
+      el.style.setProperty('--campaign-trail',String(trail));
+      el.style.setProperty('--campaign-light',`${12+tilt*76}%`);
     };
     const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
@@ -99,14 +62,21 @@ function Website3DPremiumArtwork({lang}:{lang:Lang}){
     };
   },[]);
   const id=lang==='id';
-  const src=`/assets/catalogue/website-3d-premium-sauvage-${lang}.webp`;
-  const alt=id?'Website 3D Premium Custom. Dirancang khusus untuk produk atau layanan brand Anda. Contoh visual dengan botol parfum.':'Website 3D Premium Custom. Designed around your brand’s products or services. Perfume bottle visual concept.';
-  return <div className="pricing-art pricing-sauvage-art" ref={frame}>
-    <img className="pricing-sauvage-poster" src={src} alt={alt} width={1840} height={855} loading="lazy" decoding="async"/>
-    <div className="pricing-sauvage-motion" aria-hidden="true">
-      <img src={src} alt="" width={1840} height={855} loading="lazy" decoding="async"/>
+  return <div className={`pricing-art pricing-scroll-campaign ${premium?'pricing-campaign-premium':'pricing-campaign-citrus'}`} ref={frame}>
+    <div className="pricing-campaign-copy">
+      <strong>WEBSITE 3D<br/>{premium?'PREMIUM CUSTOM':'STARTER'}</strong>
+      {premium?<span>{id?<>Dirancang khusus untuk produk<br/>atau layanan brand Anda.</>:<>Designed around your brand’s<br/>products or services.</>}</span>:<span className="pricing-campaign-scroll-hint">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>}
     </div>
-    <span className="pricing-sauvage-label" title={id?'Ilustrasi konsep, bukan proyek klien Dior.':'Concept illustration, not client work for Dior.'}>{id?'Contoh visual':'Visual concept'}</span>
+    <div className="pricing-campaign-elements" aria-hidden="true">
+      {premium?<><div className="pricing-campaign-silk pricing-campaign-silk-top"/><div className="pricing-campaign-silk pricing-campaign-silk-bottom"/><div className="pricing-campaign-glow"/></>:<>
+        <i className="pricing-campaign-fruit pricing-campaign-lime"/><i className="pricing-campaign-fruit pricing-campaign-orange"/>
+        <i className="pricing-campaign-fruit pricing-campaign-wedge"/><i className="pricing-campaign-fruit pricing-campaign-leaf"/>
+      </>}
+    </div>
+    <div className="pricing-campaign-object">
+      <img src={productDemoAssets+(premium?'website-3d-sauvage-cutout.webp':'website-3d-zelu-cutout.webp')} alt={premium?(id?'Botol parfum Sauvage pada ilustrasi konsep website':'Sauvage perfume bottle in a website concept illustration'):(id?'Kaleng Zelu dan elemen citrus':'Zelu can and citrus elements')} width={premium?420:500} height={premium?840:750} loading="lazy" decoding="async"/>
+    </div>
+    {premium&&<span className="pricing-campaign-concept" title={id?'Ilustrasi konsep, bukan proyek klien Dior.':'Concept illustration, not client work for Dior.'}>{id?'Contoh visual':'Visual concept'}</span>}
   </div>;
 }
 
@@ -239,9 +209,9 @@ export default function Pricelist(){
             ):g.id==='social'&&o.name[0]==='Custom Strategy & Campaigns'?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" background="#174bdc" src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={1840} height={855}/>
             ):o.name[0]==='Cinematic 3D Website Starter'?(
-              <Website3DArtwork lang={lang}/>
+              <ScrollProductArtwork lang={lang}/>
             ):o.name[0]==='Premium Cinematic 3D Website'?(
-              <Website3DPremiumArtwork lang={lang}/>
+              <ScrollProductArtwork lang={lang} premium/>
             ):artwork?(
               <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${artwork==='12-search-v2'?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:1936} height={artwork==='01-landing-v4'?912:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
