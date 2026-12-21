@@ -149,8 +149,18 @@
 .pricing-campaign-orange{background-position:100% 0;--dx:16cqi;--dy:-7cqi;--rot:15deg}
 .pricing-campaign-wedge{background-position:0 100%;--arrival:var(--campaign-trail);--dx:-11cqi;--dy:13cqi;--rot:32deg}
 .pricing-campaign-leaf{background-position:100% 100%;--arrival:var(--campaign-trail);--dx:10.5cqi;--dy:-16cqi;--rot:22deg;width:12%}
-.pricing-campaign-silk{position:absolute;left:59%;top:33%;width:55%;height:38%;border-radius:50%;opacity:calc(var(--campaign-burst) * .94);background:linear-gradient(168deg,transparent 35%,#00113e 38%,#4475cb 42%,#153470 47%,#071533 56%,#315b9b 61%,#0b1e57 66%,transparent 70%);transform:translate(calc(var(--campaign-burst)*-7cqi),calc(var(--campaign-burst)*-9cqi)) rotate(-21deg);filter:drop-shadow(0 3px 8px #020722a0)}
-.pricing-campaign-silk-bottom{opacity:calc(var(--campaign-trail) * .85);top:52%;left:59%;transform:translate(calc(var(--campaign-trail)*-5cqi),calc(var(--campaign-trail)*10cqi)) rotate(22deg) scaleX(1.14)}
 .pricing-campaign-glow{position:absolute;inset:1% 0 0 42%;background:radial-gradient(ellipse at var(--campaign-light,55%) 57%,#526ef08a,transparent 55%);opacity:var(--campaign-burst);mix-blend-mode:screen}
 .pricing-campaign-concept{position:absolute;z-index:3;bottom:6%;left:8%;padding:2px 4px;border:1px solid #ffffff69;border-radius:3px;color:#edf2ff;background:#050e2a;font-size:clamp(8px,2.65cqi,12px);line-height:1.15}
 @media(prefers-reduced-motion:reduce){.pricing-art.pricing-scroll-campaign{--campaign-burst:1!important;--campaign-trail:1!important;--campaign-light:58%!important}.pricing-campaign-object{transform:translate(-50%,-50%)}.pricing-campaign-scroll-hint{display:none!important}}
+
+/* Premium sequence: lift the cap, reveal atomizer, then spray from the nozzle. */
+.pricing-scroll-campaign.pricing-campaign-premium{--perfume-open:0;--perfume-spray:0}
+.pricing-campaign-premium .pricing-campaign-object{top:56%;height:74%;perspective:460px}
+.pricing-perfume-bottle{position:relative;aspect-ratio:1/2;height:100%;max-width:100%}
+.pricing-campaign-object .pricing-perfume-bottle img{position:absolute;object-fit:fill;filter:none;pointer-events:none}
+.pricing-perfume-body,.pricing-perfume-cap{inset:0}
+.pricing-perfume-body{z-index:1;clip-path:inset(25.4% 0 0)}
+.pricing-perfume-cap{z-index:4;clip-path:inset(0 0 74.45%);transform:translate(calc(var(--perfume-open)*57%),calc(var(--perfume-open)*-19%)) rotate(calc(var(--perfume-open)*16deg));transform-origin:50% 13%}
+.pricing-campaign-object .pricing-perfume-bottle .pricing-perfume-nozzle{z-index:2;top:13%;left:1%;width:98%;height:auto;opacity:calc(var(--perfume-open)*1.45)}
+.pricing-campaign-object .pricing-perfume-bottle .pricing-perfume-mist{z-index:3;top:7.5%;right:60%;width:207%;height:auto;transform:scale(calc(.21 + var(--perfume-spray)*.79)) translateX(-100%) scaleX(-1);transform-origin:100% 50%;opacity:calc(var(--perfume-spray)*.93);mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.pricing-scroll-campaign.pricing-campaign-premium{--perfume-open:0!important;--perfume-spray:0!important}}

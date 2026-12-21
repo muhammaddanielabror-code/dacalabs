@@ -46,6 +46,12 @@ function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean})
       el.style.setProperty('--campaign-burst',String(burst));
       el.style.setProperty('--campaign-trail',String(trail));
       el.style.setProperty('--campaign-light',`${12+tilt*76}%`);
+      if(premium){
+        const open=easeDemo(clampDemo((progress-.09)/.42));
+        const spray=easeDemo(clampDemo((progress-.52)/.31));
+        el.style.setProperty('--perfume-open',String(open));
+        el.style.setProperty('--perfume-spray',String(spray));
+      }
     };
     const schedule=()=>{if(visible&&!motion.matches&&!raf)raf=window.requestAnimationFrame(paint);};
     const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule();});
@@ -60,7 +66,7 @@ function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean})
       motion.removeEventListener('change',schedule);
       window.cancelAnimationFrame(raf);
     };
-  },[]);
+  },[premium]);
   const id=lang==='id';
   return <div className={`pricing-art pricing-scroll-campaign ${premium?'pricing-campaign-premium':'pricing-campaign-citrus'}`} ref={frame}>
     <div className="pricing-campaign-copy">
@@ -68,13 +74,18 @@ function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean})
       {premium?<span>{id?<>Dirancang khusus untuk produk<br/>atau layanan brand Anda.</>:<>Designed around your brand’s<br/>products or services.</>}</span>:<span className="pricing-campaign-scroll-hint">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>}
     </div>
     <div className="pricing-campaign-elements" aria-hidden="true">
-      {premium?<><div className="pricing-campaign-silk pricing-campaign-silk-top"/><div className="pricing-campaign-silk pricing-campaign-silk-bottom"/><div className="pricing-campaign-glow"/></>:<>
+      {premium?<div className="pricing-campaign-glow"/>:<>
         <i className="pricing-campaign-fruit pricing-campaign-lime"/><i className="pricing-campaign-fruit pricing-campaign-orange"/>
         <i className="pricing-campaign-fruit pricing-campaign-wedge"/><i className="pricing-campaign-fruit pricing-campaign-leaf"/>
       </>}
     </div>
     <div className="pricing-campaign-object">
-      <img src={productDemoAssets+(premium?'website-3d-sauvage-cutout.webp':'website-3d-zelu-cutout.webp')} alt={premium?(id?'Botol parfum Sauvage pada ilustrasi konsep website':'Sauvage perfume bottle in a website concept illustration'):(id?'Kaleng Zelu dan elemen citrus':'Zelu can and citrus elements')} width={premium?420:500} height={premium?840:750} loading="lazy" decoding="async"/>
+      {premium?<div className="pricing-perfume-bottle">
+        <img className="pricing-perfume-body" src={productDemoAssets+'website-3d-sauvage-cutout.webp'} alt={id?'Botol parfum Sauvage pada ilustrasi konsep website':'Sauvage perfume bottle in a website concept illustration'} width={420} height={840} loading="lazy" decoding="async"/>
+        <img className="pricing-perfume-nozzle" src={productDemoAssets+'website-3d-sauvage-nozzle.webp'} alt="" aria-hidden="true" width={450} height={300} loading="lazy" decoding="async"/>
+        <img className="pricing-perfume-mist" src={productDemoAssets+'website-3d-sauvage-mist.webp'} alt="" aria-hidden="true" width={600} height={200} loading="lazy" decoding="async"/>
+        <img className="pricing-perfume-cap" src={productDemoAssets+'website-3d-sauvage-cutout.webp'} alt="" aria-hidden="true" width={420} height={840} loading="lazy" decoding="async"/>
+      </div>:<img src={productDemoAssets+'website-3d-zelu-cutout.webp'} alt={id?'Kaleng Zelu dan elemen citrus':'Zelu can and citrus elements'} width={500} height={750} loading="lazy" decoding="async"/>}
     </div>
     {premium&&<span className="pricing-campaign-concept" title={id?'Ilustrasi konsep, bukan proyek klien Dior.':'Concept illustration, not client work for Dior.'}>{id?'Contoh visual':'Visual concept'}</span>}
   </div>;
