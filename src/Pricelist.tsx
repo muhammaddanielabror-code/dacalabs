@@ -138,6 +138,12 @@ export default function Pricelist(){
                 </div>
                 <p>{t(p('Visual references only. Features depend on the agreed scope.','Contoh visual. Fitur mengikuti cakupan yang disepakati.'))}</p>
               </details>}
+              {o.name[0]==='Custom Cinematic 3D Website'&&<details className="pricing-card-details pricing-starter-demos">
+                <summary>{t(p('View 3D concept examples','Lihat contoh konsep 3D'))}</summary>
+                <p><strong>{t(p('Product launch.','Peluncuran produk.'))}</strong>{' '}{t(p('Scroll through multiple scenes to reveal product details, materials, and color options.','Pengunjung menggulir beberapa adegan untuk melihat detail produk, material, dan pilihan warna.'))}</p>
+                <p><strong>{t(p('Interior or property.','Interior atau properti.'))}</strong>{' '}{t(p('Let visitors compare a space before and after or preview different finishes.','Pengunjung bisa membandingkan ruang sebelum dan sesudah atau melihat pilihan material.'))}</p>
+                <p>{t(p('Concept references, not live demos. Scenes, assets, and interactions are scoped to your project.','Ini referensi konsep, bukan demo website. Jumlah adegan, aset, dan interaksi disepakati sesuai proyek.'))}</p>
+              </details>}
               {g.id==='social'&&o.name[0]==='Social Media Starter'&&<a className="pricing-portfolio-link" href="https://drive.google.com/drive/folders/1pVZXhqRfslkOc3D3PQ0MHgpchNznZ7Av" target="_blank" rel="noopener noreferrer" aria-label={t(p('View portfolio (opens in a new tab)','Lihat portofolio (buka di tab baru)'))}>{t(p('View portfolio','Lihat portofolio'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               {g.id==='social'&&featured&&<a className="pricing-portfolio-link" href="/assets/daca-meta-ads-portfolio.webp" target="_blank" rel="noopener noreferrer" aria-label={t(p('View ad portfolio (opens in a new tab)','Lihat portofolio iklan (buka di tab baru)'))}>{t(p('View ad portfolio','Lihat portofolio iklan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
