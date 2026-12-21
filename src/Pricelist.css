@@ -176,3 +176,11 @@
 .pricing-citrus-copy strong{display:block;font-size:6.28cqi;line-height:.96;font-weight:800;letter-spacing:-.04em}
 .pricing-citrus-cue{display:block;margin-top:2.35cqi;font-size:3.12cqi;line-height:1.18;font-weight:690}
 @media(prefers-reduced-motion:reduce){.pricing-citrus-motion,.pricing-citrus-cue{display:none}}
+
+/* Premium: keep the approved local-language poster and animate only the right side. */
+.pricing-art.pricing-sauvage-art{position:relative;display:block;aspect-ratio:1840/855;min-height:0;container-type:inline-size;background:#070f31;color:#fff}
+.pricing-sauvage-art .pricing-sauvage-poster,.pricing-sauvage-motion,.pricing-sauvage-motion img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pricing-sauvage-motion{overflow:hidden;mask-image:linear-gradient(90deg,transparent 56%,#000 67%);pointer-events:none}
+.pricing-sauvage-motion img{transform:translateX(var(--premium-shift,0px)) rotate(var(--premium-angle,0deg)) scale(var(--premium-scale,1));transform-origin:73% 52%}
+.pricing-sauvage-label{position:absolute;z-index:1;bottom:6%;left:8%;padding:2px 4px;border:1px solid #ffffff69;border-radius:3px;color:#edf2ff;background:#050e2a;font-size:clamp(8px,2.65cqi,12px);line-height:1.15}
+@media(prefers-reduced-motion:reduce){.pricing-sauvage-motion{display:none}}
