@@ -141,7 +141,7 @@ export default function Pricelist(){
   const href=(name?:Pair)=>'https://wa.me/6285143405661?text='+encodeURIComponent(name?t(p('Hello DACA Labs, I’d like to discuss '+name[0]+'.','Halo DACA Labs, saya ingin tanya tentang '+name[1]+'.')):t(p('Hello DACA Labs, I’d like help choosing a service.','Halo DACA Labs, saya ingin dibantu memilih layanan.')));
   const renderOffers=(g:(typeof groups)[number],start=0,end=g.offers.length)=><ul className="pricing-list">{g.offers.slice(start,end).map((o,idx)=>{
           const j=start+idx;
-          const artwork=catalogueArt[o.name[0]];
+          const artwork=o.name[0]==='Manage Meta Ads'&&lang==='en'?'11-meta-v4':o.name[0]==='Google Search Ads Management'&&lang==='id'?'12-search-v2':catalogueArt[o.name[0]];
           const starter=o.name[0]==='WhatsApp Chatbot Starter';
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
