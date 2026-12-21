@@ -112,6 +112,10 @@ export default function Pricelist(){
               <div className="pricing-art pricing-art-social pricing-art-starter-photo">
                 <img src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} width={1600} height={900} loading="lazy" decoding="async"/>
               </div>
+            ):g.id==='social'&&featured?(
+              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-growth-photo">
+                <img src={`/assets/social-ads-growth-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} width={1600} height={900} loading="lazy" decoding="async"/>
+              </div>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}

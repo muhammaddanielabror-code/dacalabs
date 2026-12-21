@@ -35,6 +35,11 @@
 }
 .pricing-art-starter-photo::before{display:none}
 .pricing-art-starter-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pricing-art-growth-photo{
+  background:
+    linear-gradient(180deg,#00269a,#0a2474 17%,#0b2671 33%,#00299d 50%,#0a2474 67%,#042580 83%,#072375) left / 50% 100% no-repeat,
+    linear-gradient(180deg,#052676,#0d246c 17%,#0c246e 33%,#0c226d 50%,#0b2577 67%,#022687 83%,#0a2570) right / 50% 100% no-repeat;
+}
 .pricing-art-ads{--art-base:#30283d;background:radial-gradient(ellipse at 66% 28%,#8a5677,transparent 72%),var(--art-base)}
 .pricing-art-security{--art-base:#112e32;background:radial-gradient(ellipse at 66% 28%,#266768,transparent 72%),var(--art-base)}
 .pricing-art svg{width:85%;height:auto;max-height:125px}
