@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {ArrowUpRight,ArrowLeft,ArrowDown} from 'lucide-react';
+import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
 import {PriceArtwork} from './PriceArtwork';
@@ -108,13 +108,15 @@ export default function Pricelist(){
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
             {g.id==='social'&&o.name[0]==='Social Media Starter'?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-social-starter">
+              <a className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-social-starter" href={`/assets/social-media-starter-${lang}.webp`} target="_blank" rel="noopener noreferrer" aria-label={t(p('View full-size image in a new tab: ','Lihat gambar ukuran penuh di tab baru: '))+t(o.name)}>
                 <img src={`/assets/social-media-starter-${lang}.webp`} alt={t(p('Illustrative example of a social media feed before and after a redesign.','Contoh ilustrasi feed sosial media sebelum dan sesudah ditata ulang.'))} width={1600} height={900} loading="lazy" decoding="async"/>
-              </div>
+                <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
+              </a>
             ):g.id==='social'&&featured?(
-              <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo">
+              <a className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog pricing-art-growth-photo" href={`/assets/social-ads-growth-wide-${lang}.webp`} target="_blank" rel="noopener noreferrer" aria-label={t(p('View full-size image in a new tab: ','Lihat gambar ukuran penuh di tab baru: '))+t(o.name)}>
                 <img src={`/assets/social-ads-growth-wide-${lang}.webp`} alt={t(p('Example of a social media post adapted into a sponsored ad, with ad monitoring.','Contoh konten sosial media yang diolah jadi iklan Bersponsor, dengan pemantauan iklan.'))} width={1936} height={900} loading="lazy" decoding="async"/>
-              </div>
+                <span className="pricing-art-brand" aria-hidden="true" style={{display:'grid',placeItems:'center',width:24,height:24,borderRadius:4,background:'#111b39',top:'auto',bottom:6,right:6}}><Maximize2 size={13} style={{width:13,height:13}}/></span>
+              </a>
             ):g.id==='social'&&o.name[0]==='Custom Digital Strategy & Campaigns'?(
               <div className="pricing-art pricing-art-social pricing-art-starter-photo pricing-art-social-catalog" style={{background:'#174bdc'}}>
                 <img src={`/assets/daca-custom-campaign-${lang}.webp`} alt={t(p('One campaign plan connects organic social content, Meta ads, and Google Search ads.','Satu rencana kampanye menyatukan konten organik, iklan Meta, dan iklan Google Search.'))} width={1840} height={855} loading="lazy" decoding="async"/>
