@@ -240,10 +240,9 @@ export default function Pricelist(){
                   {['Vapi','Claude','OpenAI','LangGraph','RAG','ElevenLabs'].map(name=><span key={name} style={{fontSize:'.72rem',border:'1px solid #d4def7',borderRadius:5,padding:'1px 5px',color:'#27365c'}}>{name}</span>)}
                 </div>
               </div>}
-              <strong className="pricing-card-price">{t(o.price)}</strong>
-              {o.name[0]==='AI Sales Agent'&&<p className="pricing-note">{t(p('Setup, management, and usage are quoted around your workflow and lead volume.','Biaya setup, pengelolaan, dan pemakaian disesuaikan dengan alur kerja dan jumlah prospek Anda.'))}</p>}
+              {o.name[0]!=='AI Sales Agent'&&<strong className="pricing-card-price">{t(o.price)}</strong>}
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
-              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='AI Sales Agent'&&<><p><strong className="pricing-card-price">{t(o.price)}</strong></p><p className="pricing-note">{t(p('Setup, management, and usage are quoted around your workflow and lead volume.','Biaya setup, pengelolaan, dan pemakaian disesuaikan dengan alur kerja dan jumlah prospek Anda.'))}</p></>}</details>
               {o.name[0]==='AI Sales Agent'&&<a className="pricing-card-demo-link" href={'/pricelist/demo-ai-sales-agent/?lang='+lang}>{t(p('Watch the AI Sales Agent demo','Lihat Demo AI Sales Agent'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               {o.name[0]==='Company website'&&<details className="pricing-card-details pricing-client-portfolio">
                 <summary>{t(p('View client portfolio','Lihat portofolio klien'))}</summary>
