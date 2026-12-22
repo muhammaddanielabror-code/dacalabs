@@ -102,7 +102,7 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "Custom AI Agent Development": "18-custom-agent-v2",
   "Manage Meta Ads": "11-meta-v3",
   "Google Search Ads Management": "12-search",
-  "Google SEO Management": "13-seo",
+  "Google SEO Management": "13-seo-v2",
   "AI Search Optimization (ChatGPT)": "14-ai-search",
   "Website Security Check": "15-web-safety",
   "Web & API Access Assessment": "16-access",
@@ -223,7 +223,7 @@ export default function Pricelist(){
             ):o.name[0]==='Premium Cinematic 3D Website'?(
               <ScrollProductArtwork lang={lang} premium/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'))?855:900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'))?855:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
