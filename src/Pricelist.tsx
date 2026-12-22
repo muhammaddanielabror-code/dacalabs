@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2,X} from 'lucide-react';
+import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2,X,MessageCircle,Phone} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
 import {PriceArtwork} from './PriceArtwork';
@@ -229,6 +229,13 @@ export default function Pricelist(){
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
               {o.name[0]==='AI Sales Agent'&&<span className="pricing-card-tag mono">CHATBOT</span>}
               <h3>{t(o.name)}</h3>
+              {o.name[0]==='AI Sales Agent'&&<div style={{display:'grid',gap:4}}>
+                <div style={{display:'flex',flexWrap:'wrap',gap:'6px 12px',fontSize:'.8rem',color:'#27365c'}}>
+                  <span style={{display:'inline-flex',alignItems:'center',gap:4}}><MessageCircle size={15} aria-hidden="true"/>{t(p('Lead follow-up by chat','Follow-up lewat chat'))}</span>
+                  <span style={{display:'inline-flex',alignItems:'center',gap:4}}><Phone size={15} aria-hidden="true"/>{t(p('Optional AI calls','Telepon AI opsional'))}</span>
+                </div>
+                <p className="pricing-note" style={{margin:0}}>{t(p('Integration options: ','Opsi integrasi: '))}GoHighLevel · Twilio · ElevenLabs</p>
+              </div>}
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {o.name[0]==='AI Sales Agent'&&<p className="pricing-note">{t(p('One-time setup: '+usd(3_000_000)+'. First month: '+usd(6_500_000)+', before AI, messaging, or calling usage.','Setup sekali: Rp3 juta. Bulan pertama: Rp6,5 juta, belum termasuk pemakaian AI, pesan, dan telepon.'))}</p>}
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
