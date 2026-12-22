@@ -164,3 +164,7 @@
 .pricing-campaign-object .pricing-perfume-bottle .pricing-perfume-nozzle{z-index:2;top:13%;left:1%;width:98%;height:auto;opacity:calc(var(--perfume-open)*1.45)}
 .pricing-campaign-object .pricing-perfume-bottle .pricing-perfume-mist{z-index:3;top:7.5%;right:60%;width:207%;height:auto;transform:scale(calc(.21 + var(--perfume-spray)*.79)) translateX(-100%) scaleX(-1);transform-origin:100% 50%;opacity:calc(var(--perfume-spray)*.93);mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){.pricing-scroll-campaign.pricing-campaign-premium{--perfume-open:0!important;--perfume-spray:0!important}}
+
+.pricing-card-demo-link{display:flex;align-items:center;justify-content:space-between;gap:.4rem;min-height:44px;border-top:1px solid var(--line);padding:.7rem 0;font-size:.84rem;font-weight:600;color:#2444c5}
+.pricing-card-demo-link:hover{text-decoration:underline;text-underline-offset:.2em}
+.pricing-card-demo-link svg{flex:none}

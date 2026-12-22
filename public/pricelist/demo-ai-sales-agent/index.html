@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Lihat demo AI Sales Agent untuk kontraktor renovasi: dari prospek masuk hingga jadwal survei dan ringkasan untuk admin.">
+<meta name="theme-color" content="#f5f4f0">
+<title>Demo AI Sales Agent | DACA Labs</title>
+<link rel="canonical" href="https://www.dacalabs.com/pricelist/demo-ai-sales-agent/"><link rel="icon" href="/assets/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4f0;color:#111828;font:16px/1.55 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid #d9ddeb}.bar,main{width:min(1070px,calc(100% - 40px));margin:auto}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px}.brand{color:#131729;text-decoration:none;display:flex;gap:.6rem;align-items:center;letter-spacing:.04em;font-weight:800}.brand img{width:32px;height:32px;object-fit:contain}.back{display:inline-flex;align-items:center;min-height:44px;color:#2444c5;text-underline-offset:3px}main{padding:clamp(20px,5vw,65px) 0}.layout{margin-top:24px;display:grid;grid-template-columns:1fr minmax(0,.88fr);gap:clamp(20px,6vw,70px);align-items:center}.eyebrow{font-size:.75rem;letter-spacing:.12em;color:#2444c5;font-weight:750}h1{font-size:clamp(2.7rem,7vw,5.6rem);line-height:.95;letter-spacing:-.06em;margin:.2em 0 .35em}p{max-width:34rem;color:#414859}video{display:block;width:100%;max-height:690px;background:#101831;border-radius:12px;aspect-ratio:4/5}a:focus-visible,video:focus-visible{outline:3px solid #2444c5;outline-offset:3px}.file-link{margin-top:10px}
+@media(max-width:740px){.layout{grid-template-columns:1fr;gap:10px}h1{font-size:clamp(2.5rem,11vw,4.4rem)}video{max-height:70svh}}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="/"><img src="/assets/logo.webp" alt="">DACA LABS</a><a id="head-back" class="back" href="/pricelist/#ai">Kembali ke Pricelist</a></div></header>
+<main><div class="layout"><div><span id="eyebrow" class="eyebrow">DEMO ALUR KERJA / RENOVASI</span><h1>AI Sales Agent</h1><p id="description">Lihat bagaimana pertanyaan dari iklan ditindaklanjuti sampai pelanggan memilih jadwal survei dan tim menerima ringkasannya.</p><p id="duration">Durasi video: 18 detik.</p></div>
+<div><video id="video" aria-label="Demo AI Sales Agent untuk renovasi" controls playsinline preload="metadata" width="720" height="900" poster="/assets/demos/ai-sales-agent-renovation-poster.webp"><source src="/assets/demos/ai-sales-agent-renovation.mp4" type="video/mp4"><track id="captions" kind="captions" label="English" srclang="en" src="/assets/demos/ai-sales-agent-renovation-en.vtt"></video><a id="file-link" class="back file-link" href="/assets/demos/ai-sales-agent-renovation.mp4">Buka file video</a></div></div></main>
+<script>
+const lang=new URLSearchParams(location.search).get('lang');
+if(lang==='en'){
+document.documentElement.lang='en';
+document.title='AI Sales Agent Demo | DACA Labs';
+document.getElementById('head-back').textContent='Back to the pricelist';
+document.getElementById('eyebrow').textContent='WORKFLOW DEMO / RENOVATION';
+document.getElementById('description').textContent='See how an ad inquiry becomes a site survey booking, with the details handed to the team.';
+document.getElementById('duration').textContent='Video length: 18 seconds.';
+document.getElementById('file-link').textContent='Open the video file';
+document.getElementById('video').setAttribute('aria-label','Renovation AI sales agent demo');
+document.getElementById('captions').track.mode='showing';
+}
+</script></body></html>
