@@ -227,8 +227,7 @@ export default function Pricelist(){
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
-              {o.name[0]==='AI Sales Agent'&&<span className="pricing-card-tag mono">CHATBOT</span>}
-              <h3>{t(o.name)}</h3>
+              <h3>{o.name[0]==='AI Sales Agent'?t(p('AI Sales Agent Chatbot','Chatbot AI Sales Agent')):t(o.name)}</h3>
               {o.name[0]==='AI Sales Agent'&&<div style={{display:'grid',gap:4}}>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'6px 12px',fontSize:'.8rem',color:'#27365c'}}>
                   <span style={{display:'inline-flex',alignItems:'center',gap:4}}><MessageCircle size={15} aria-hidden="true"/>{t(p('Lead follow-up by chat','Follow-up lewat chat'))}</span>
@@ -242,7 +241,7 @@ export default function Pricelist(){
               </div>}
               {o.name[0]!=='AI Sales Agent'&&<strong className="pricing-card-price">{t(o.price)}</strong>}
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
-              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='AI Sales Agent'&&<><p><strong className="pricing-card-price">{t(o.price)}</strong></p><p className="pricing-note">{t(p('Setup, management, and usage are quoted around your workflow and lead volume.','Biaya setup, pengelolaan, dan pemakaian disesuaikan dengan alur kerja dan jumlah prospek Anda.'))}</p></>}</details>
+              <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p>{o.name[0]==='AI Sales Agent'&&<><p className="pricing-note">{t(p('Setup, management, and usage are quoted around your workflow and lead volume.','Biaya setup, pengelolaan, dan pemakaian disesuaikan dengan alur kerja dan jumlah prospek Anda.'))}</p><a className="pricing-card-cta" href={'https://wa.me/6285143405661?text='+encodeURIComponent(t(p('Hello DACA Labs, I’d like to request a quote for the AI Sales Agent Chatbot.\nBusiness name: \nWhat I’d like to automate: \nApproximate leads per month: ','Halo DACA Labs, saya ingin minta penawaran untuk Chatbot AI Sales Agent.\nNama bisnis: \nAlur yang ingin diotomatisasi: \nPerkiraan jumlah prospek per bulan: ')))} target="_blank" rel="noopener noreferrer">{t(p('Request a quote via WhatsApp','Minta penawaran'))}<ArrowUpRight size={14} aria-hidden="true"/></a></>}</details>
               {o.name[0]==='AI Sales Agent'&&<a className="pricing-card-demo-link" href={'/pricelist/demo-ai-sales-agent/?lang='+lang}>{t(p('Watch the AI Sales Agent demo','Lihat Demo AI Sales Agent'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               {o.name[0]==='Company website'&&<details className="pricing-card-details pricing-client-portfolio">
                 <summary>{t(p('View client portfolio','Lihat portofolio klien'))}</summary>
@@ -264,7 +263,7 @@ export default function Pricelist(){
               </details>}
               {g.id==='social'&&o.name[0]==='Social Media Starter'&&<a className="pricing-portfolio-link" href="https://drive.google.com/drive/folders/1pVZXhqRfslkOc3D3PQ0MHgpchNznZ7Av" target="_blank" rel="noopener noreferrer" aria-label={t(p('View portfolio (opens in a new tab)','Lihat portofolio (buka di tab baru)'))}>{t(p('View portfolio','Lihat portofolio'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               {g.id==='social'&&featured&&<a className="pricing-portfolio-link" href="/assets/daca-meta-ads-portfolio.webp" target="_blank" rel="noopener noreferrer" aria-label={t(p('View ad portfolio (opens in a new tab)','Lihat portofolio iklan (buka di tab baru)'))}>{t(p('View ad portfolio','Lihat portofolio iklan'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
-              <a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
+              {o.name[0]!=='AI Sales Agent'&&<a className="pricing-card-cta" href={href(o.name)} target="_blank" rel="noopener noreferrer" aria-label={t(p((starter?'Order ':'Discuss ')+o.name[0]+' via WhatsApp',(starter?'Pesan ':'Diskusikan ')+o.name[1]+' via WhatsApp'))}>{starter?t(p('Order via WhatsApp','Pesan via WhatsApp')):t(p('Discuss via WhatsApp','Diskusikan via WA'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
             </div>
           </li>;
         })}</ul>
