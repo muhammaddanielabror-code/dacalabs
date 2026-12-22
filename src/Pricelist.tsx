@@ -98,7 +98,7 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "App Store release": "07-ios",
   "WhatsApp Chatbot Starter": "08-chat-starter-v2",
   "WhatsApp chatbot pilot": "09-chat-pilot-v2",
-  "Workflow automation": "10-automation",
+  "AI Sales Agent": "10-ai-sales-agent",
   "Custom AI Agent Development": "18-custom-agent",
   "Manage Meta Ads": "11-meta-v3",
   "Google Search Ads Management": "12-search",
@@ -127,7 +127,7 @@ const groups = [
   {id:'ai',title:p('Chatbots & AI Agents','Chatbot & AI Agent'),intro:p('Answer recurring questions and automate routine work.','Jawab pertanyaan pelanggan dan otomatisasi pekerjaan berulang.'),offers:[
     offer(p('WhatsApp Chatbot Starter','Chatbot WhatsApp Starter'),p('One WhatsApp number, brand voice setup, basic FAQs and one revision. AI tokens are purchased separately based on usage.','Satu nomor WhatsApp, pengaturan gaya bicara sesuai brand, FAQ dasar, dan satu revisi. Token AI diisi terpisah oleh pelanggan sesuai pemakaian.'),'From '+usd(1_000_000),'Mulai Rp1 juta'),
     offer(p('WhatsApp chatbot pilot','Pilot Chatbot WhatsApp'),p('One number and one workflow: FAQs, lead capture and handoff to an admin. Platform and usage fees are separate.','Satu nomor dan satu alur: FAQ, pencatatan prospek, dan pengalihan ke admin. Biaya platform dan pemakaian terpisah.'),usd(3_500_000),'Rp3,5 juta'),
-    offer(p('Workflow automation','Otomasi Bisnis'),p('One workflow connecting up to two apps with existing integrations.','Satu alur yang menghubungkan maksimal dua aplikasi dengan integrasi yang sudah tersedia.'),'From '+usd(4_500_000),'Mulai Rp4,5 juta'),
+    offer(p('AI Sales Agent','AI Sales Agent'),p('We set up one workflow to capture and qualify leads, follow up, and help book a site survey. The one-time setup covers configuration, integration, testing, and handover. The monthly fee covers monitoring and adjustments to the agreed workflow. AI, messaging, and calling usage are billed separately. AI calling is offered only after a compatible number and workflow have been tested.','Kami siapkan satu alur untuk mencatat dan menyaring prospek, melakukan follow-up, lalu membantu menjadwalkan survei. Biaya setup sekali mencakup pemasangan, integrasi, uji coba, dan serah terima. Biaya bulanan mencakup pemantauan dan penyesuaian alur yang disepakati. Pemakaian AI, pesan, dan telepon ditagih terpisah. Panggilan AI ditawarkan setelah nomor dan alurnya lolos uji.'),usd(3_500_000)+' / month','Rp3,5 juta / bulan'),
     {name:p('Custom AI Agent Development','Pembuatan AI Agent Kustom'),detail:p('We design and build an AI agent around your workflow, data sources and business rules. Integrations and scope are agreed before work starts.','Kami rancang dan buat AI Agent sesuai alur kerja, sumber data, dan aturan bisnismu. Integrasi dan cakupan disepakati sebelum mulai.'),price:custom},
   ]},
   {id:'social',title:p('Social Media','Kelola Sosial Media'),intro:p('Three ways to grow: organic content, content plus Meta Ads, or campaigns across up to two ad channels.','Tiga pilihan: konten organik, konten + Meta Ads, atau kampanye di maksimal dua kanal iklan.'),offers:[
@@ -167,7 +167,7 @@ const benefits:Record<string,Pair[]> = {
   ai:[
     p('Give customers a consistent first reply in your brand’s voice.','Berikan balasan awal yang konsisten dengan gaya bicara brand-mu.'),
     p('Reduce repeated replies while letting staff handle conversations that need a person.','Kurangi balasan berulang; percakapan yang butuh manusia tetap bisa diambil alih admin.'),
-    p('Reduce double entry when information moves between apps.','Kurangi input ulang saat data berpindah antar aplikasi.'),
+    p('Follow up with leads sooner and hand off survey bookings with the right context.','Tindak lanjuti prospek lebih cepat dan teruskan jadwal survei beserta ringkasannya ke tim.'),
     p('Offload a recurring task while keeping its rules tied to your business.','Alihkan tugas berulang ke agen AI yang mengikuti aturan bisnismu.'),
   ],
   social:[
@@ -223,15 +223,16 @@ export default function Pricelist(){
             ):o.name[0]==='Premium Cinematic 3D Website'?(
               <ScrollProductArtwork lang={lang} premium/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${artwork==='12-search-v2'?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2')?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2')?855:900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||artwork==='10-ai-sales-agent')?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||artwork==='10-ai-sales-agent')?855:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
               <h3>{t(o.name)}</h3>
               <strong className="pricing-card-price">{t(o.price)}</strong>
+              {o.name[0]==='AI Sales Agent'&&<p className="pricing-note">{t(p('One-time setup: '+usd(3_000_000)+'. First month: '+usd(6_500_000)+', before AI, messaging, or calling usage.','Setup sekali: Rp3 juta. Bulan pertama: Rp6,5 juta, belum termasuk pemakaian AI, pesan, dan telepon.'))}</p>}
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
               <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
-              {o.name[0]==='Workflow automation'&&<a className="pricing-card-demo-link" href={'/pricelist/demo-ai-sales-agent/?lang='+lang}>{t(p('Watch the AI Sales Agent demo','Lihat Demo AI Sales Agent'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
+              {o.name[0]==='AI Sales Agent'&&<a className="pricing-card-demo-link" href={'/pricelist/demo-ai-sales-agent/?lang='+lang}>{t(p('Watch the AI Sales Agent demo','Lihat Demo AI Sales Agent'))}<ArrowUpRight size={14} aria-hidden="true"/></a>}
               {o.name[0]==='Company website'&&<details className="pricing-card-details pricing-client-portfolio">
                 <summary>{t(p('View client portfolio','Lihat portofolio klien'))}</summary>
                 <div className="pricing-work-example">
