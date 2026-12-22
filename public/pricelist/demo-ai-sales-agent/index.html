@@ -11,7 +11,7 @@
 </style></head><body>
 <header><div class="bar"><a class="brand" href="/"><img src="/assets/logo.webp" alt="">DACA LABS</a><a id="head-back" class="back" href="/pricelist/#ai">Kembali ke Pricelist</a></div></header>
 <main><div class="layout"><div><span id="eyebrow" class="eyebrow">DEMO ALUR KERJA / RENOVASI</span><h1>AI Sales Agent</h1><p id="description">Lihat bagaimana pertanyaan dari iklan ditindaklanjuti sampai pelanggan memilih jadwal survei dan tim menerima ringkasannya.</p><p id="duration">Durasi video: 18 detik.</p><a id="quote-cta" class="quote-cta" href="https://wa.me/6285143405661?text=Halo%20DACA%20Labs%2C%20saya%20ingin%20minta%20penawaran%20untuk%20Chatbot%20AI%20Sales%20Agent.%0ANama%20bisnis%3A%20%0AAlur%20yang%20ingin%20diotomatisasi%3A%20%0APerkiraan%20jumlah%20prospek%20per%20bulan%3A%20" target="_blank" rel="noopener noreferrer">Minta penawaran</a></div>
-<div><video id="video" aria-label="Demo AI Sales Agent untuk renovasi" controls playsinline preload="metadata" width="720" height="900" poster="/assets/demos/ai-sales-agent-renovation-poster.webp"><source src="/assets/demos/ai-sales-agent-renovation.mp4" type="video/mp4"><track id="captions" kind="captions" label="English" srclang="en" src="/assets/demos/ai-sales-agent-renovation-en.vtt"></video><a id="file-link" class="back file-link" href="/assets/demos/ai-sales-agent-renovation.mp4">Buka file video</a></div></div></main>
+<div><video id="video" aria-label="Demo AI Sales Agent untuk renovasi" controls playsinline preload="none" width="720" height="900" poster="/assets/demos/ai-sales-agent-renovation-poster.webp"><source src="/assets/demos/ai-sales-agent-renovation.mp4" type="video/mp4"><track id="captions" kind="captions" label="English" srclang="en" src="/assets/demos/ai-sales-agent-renovation-en.vtt"></video><a id="file-link" class="back file-link" href="/assets/demos/ai-sales-agent-renovation.mp4">Buka file video</a></div></div></main>
 <script>
 const lang=new URLSearchParams(location.search).get('lang');
 if(lang==='en'){
@@ -25,6 +25,9 @@ document.getElementById('quote-cta').textContent='Request a quote';
 document.getElementById('quote-cta').href="https://wa.me/6285143405661?text=Hello%20DACA%20Labs%2C%20I%E2%80%99d%20like%20to%20request%20a%20quote%20for%20the%20AI%20Sales%20Agent%20Chatbot.%0ABusiness%20name%3A%20%0AWhat%20I%E2%80%99d%20like%20to%20automate%3A%20%0AApproximate%20leads%20per%20month%3A%20";
 document.getElementById('file-link').textContent='Open the video file';
 document.getElementById('video').setAttribute('aria-label','Renovation AI sales agent demo');
-document.getElementById('captions').track.mode='showing';
+const video=document.getElementById('video');
+video.poster='/assets/demos/ai-sales-agent-renovation-en-poster.webp';
+video.src='/assets/demos/ai-sales-agent-renovation-en.mp4';
+document.getElementById('file-link').href=video.src;
 }
 </script></body></html>

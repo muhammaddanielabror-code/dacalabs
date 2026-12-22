@@ -11,7 +11,7 @@
 </style></head><body>
 <header><div class="bar"><a class="brand" href="/"><img src="/assets/logo.webp" alt="">DACA LABS</a><a id="head-back" class="back" href="/pricelist/#ai">Kembali ke Pricelist</a></div></header>
 <main><div class="layout"><div><span id="eyebrow" class="eyebrow">DEMO ALUR KERJA / INVOICE</span><h1 id="title">AI Agent Kustom</h1><p id="description">Lihat cara AI membaca invoice, menyiapkan datanya, lalu mengirimkannya ke pembukuan setelah admin menyetujui.</p><p id="duration">Durasi video: 19 detik.</p><a id="quote-cta" class="quote-cta" href="https://wa.me/6285143405661?text=Halo%20DACA%20Labs%2C%20saya%20ingin%20minta%20penawaran%20untuk%20Pembuatan%20AI%20Agent%20Kustom.%0ANama%20bisnis%3A%20%0AAlur%20yang%20ingin%20diotomatisasi%3A%20%0AAplikasi%20yang%20sudah%20dipakai%3A%20" target="_blank" rel="noopener noreferrer">Minta penawaran</a></div>
-<div><video id="video" aria-label="Demo AI Agent Kustom untuk pencatatan invoice" controls playsinline preload="metadata" width="720" height="900" poster="/assets/demos/ai-agent-kustom-invoice-poster.webp"><source src="/assets/demos/ai-agent-kustom-invoice.mp4" type="video/mp4"><track id="captions" kind="captions" label="English" srclang="en" src="/assets/demos/ai-agent-kustom-invoice-en.vtt"></video><a id="file-link" class="back file-link" href="/assets/demos/ai-agent-kustom-invoice.mp4">Buka file video</a></div></div></main>
+<div><video id="video" aria-label="Demo AI Agent Kustom untuk pencatatan invoice" controls playsinline preload="none" width="720" height="900" poster="/assets/demos/ai-agent-kustom-invoice-poster.webp"><source src="/assets/demos/ai-agent-kustom-invoice.mp4" type="video/mp4"><track id="captions" kind="captions" label="English" srclang="en" src="/assets/demos/ai-agent-kustom-invoice-en.vtt"></video><a id="file-link" class="back file-link" href="/assets/demos/ai-agent-kustom-invoice.mp4">Buka file video</a></div></div></main>
 <script>
 const lang=new URLSearchParams(location.search).get('lang');
 if(lang==='en'){
@@ -26,6 +26,9 @@ document.getElementById('quote-cta').textContent='Request a quote';
 document.getElementById('quote-cta').href="https://wa.me/6285143405661?text=Hello%20DACA%20Labs%2C%20I%E2%80%99d%20like%20to%20request%20a%20quote%20for%20Custom%20AI%20Agent%20Development.%0ABusiness%20name%3A%20%0AWorkflow%20I%E2%80%99d%20like%20to%20automate%3A%20%0AApps%20we%20already%20use%3A%20";
 document.getElementById('file-link').textContent='Open the video file';
 document.getElementById('video').setAttribute('aria-label','Custom AI agent invoice processing demo');
-document.getElementById('captions').track.mode='showing';
+const video=document.getElementById('video');
+video.poster='/assets/demos/ai-agent-kustom-invoice-en-poster.webp';
+video.src='/assets/demos/ai-agent-kustom-invoice-en.mp4';
+document.getElementById('file-link').href=video.src;
 }
 </script></body></html>
