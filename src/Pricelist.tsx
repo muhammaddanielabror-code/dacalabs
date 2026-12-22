@@ -227,6 +227,7 @@ export default function Pricelist(){
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
+              {o.name[0]==='AI Sales Agent'&&<span className="pricing-card-tag mono">CHATBOT</span>}
               <h3>{t(o.name)}</h3>
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {o.name[0]==='AI Sales Agent'&&<p className="pricing-note">{t(p('One-time setup: '+usd(3_000_000)+'. First month: '+usd(6_500_000)+', before AI, messaging, or calling usage.','Setup sekali: Rp3 juta. Bulan pertama: Rp6,5 juta, belum termasuk pemakaian AI, pesan, dan telepon.'))}</p>}
