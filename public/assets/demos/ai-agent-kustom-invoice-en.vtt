@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.600
+A supplier invoice arrives.
+The system queues it for processing.
+
+00:00:03.600 --> 00:00:07.800
+The AI extracts the invoice number, supplier,
+date, and amount.
+
+00:00:07.800 --> 00:00:12.900
+An admin checks the details
+and approves the accounting entry.
+
+00:00:12.900 --> 00:00:18.540
+The approved data is recorded in bookkeeping.
+Payment is a separate step.
