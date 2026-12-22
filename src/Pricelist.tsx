@@ -104,8 +104,8 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "Google Search Ads Management": "12-search",
   "Google SEO Management": "13-seo-v2",
   "AI Search Optimization (ChatGPT)": "14-ai-search-v2",
-  "Website Security Check": "15-web-safety",
-  "Web & API Access Assessment": "16-access",
+  "Website Security Check": "15-web-safety-v2",
+  "Web & API Data Access Review": "16-access",
   "Business Application Security Assessment": "17-business-security"
 };
 
@@ -143,11 +143,12 @@ const groups = [
   ]},
   {id:'security',title:p('Web, App & Data Security','Keamanan Web, Aplikasi & Data'),intro:p('Check who can view or change business data through your website or application. Choose a review that matches your system. We work only within the agreed scope and with written authorization.','Periksa siapa yang bisa melihat atau mengubah data bisnis melalui website atau aplikasi. Pilih pemeriksaan yang sesuai dengan sistemmu, tanpa harus mulai dari pilihan pertama. Kami hanya bekerja dalam cakupan yang disepakati dan dengan izin tertulis.'),offers:[
     offer(p('Website Security Check','Cek Keamanan Website'),p('A configuration review for a simple business website, plus a short report of recommended improvements. Implementation is separate.','Pemeriksaan konfigurasi untuk satu website profil sederhana, dengan laporan singkat dan saran perbaikan. Pelaksanaan perbaikan terpisah.'),usdRange(3_000_000,5_000_000),'Rp3–5 juta'),
-    offer(p('Web & API Access Assessment','Asesmen Kontrol Akses Web & API'),p('For one small website or one API within an agreed scope. We review access to customer or business data, provide a prioritized report, and explain what to fix. Implementation is not included.','Untuk satu website kecil atau satu API sesuai cakupan. Kami meninjau hak akses ke data pelanggan atau data bisnis, menyusun laporan menurut prioritas risiko, dan menjelaskan perbaikan yang disarankan. Pengerjaan perbaikan terpisah.'),'From '+usd(9_000_000),'Mulai Rp9 juta'),
+    offer(p('Web & API Data Access Review','Asesmen Hak Akses Data (Web & API)'),p('We review who can view or change customer and business data on one small website or one API, within an agreed scope. You get a report of access risks, in order of priority, with an explanation of which fixes to tackle first. Implementing fixes is a separate service.','Kami meninjau siapa yang bisa melihat atau mengubah data pelanggan dan data bisnis pada satu website kecil atau satu API, sesuai cakupan yang disepakati. Anda mendapat laporan risiko akses yang diurutkan menurut prioritas, dengan penjelasan perbaikan mana yang perlu didahulukan. Pelaksanaan perbaikan adalah layanan terpisah.'),'From '+usd(9_000_000),'Mulai Rp9 juta'),
     offer(p('Business Application Security Assessment','Asesmen Keamanan Aplikasi Bisnis'),p('For business applications with multiple user roles, important workflows, or connected data sources. The range is indicative; larger scopes are quoted separately.','Untuk aplikasi bisnis dengan beberapa jenis pengguna, alur penting, atau sumber data yang saling terhubung. Rentang harga ini perkiraan; cakupan yang lebih luas diberi penawaran khusus.'),usdRange(15_000_000,35_000_000)+' estimated','Estimasi Rp15–35 juta'),
   ],repair:{name:p('Website Security Hardening','Penguatan Keamanan Website'),detail:p('A separate engagement for agreed configuration improvements. Availability and price are confirmed after a scope review.','Pekerjaan terpisah untuk penguatan konfigurasi yang disepakati. Ketersediaan dan harga dikonfirmasi setelah peninjauan cakupan.'),price:custom}},
 ];
 const highlights:Record<string,Pair> = {
+  'Web & API Data Access Review':p('See who can view or change customer data, and what to fix first.','Ketahui siapa yang bisa melihat atau mengubah data pelanggan, dan mana yang perlu dibenahi dulu.'),
   'App Store release':p('Already have an iPhone app? We help submit it for Apple’s review.','Aplikasi iPhone sudah siap? Kami bantu ajukan untuk ditinjau Apple.'),
   'Google SEO Management':p('Keyword research, updates to priority pages, and monthly Google Search reporting.','Riset kata kunci, perbaikan halaman prioritas, dan laporan Google Search bulanan.'),
   'AI Search Optimization (ChatGPT)':p('Content improvements on up to two pages per month, plus checks in ChatGPT Search.','Perbaikan konten hingga dua halaman per bulan dan pemantauan di ChatGPT Search.'),
@@ -183,7 +184,7 @@ const benefits:Record<string,Pair[]> = {
   ],
   security:[
     p('Know which basic changes to make first without buying a full assessment.','Tahu konfigurasi dasar mana yang perlu dibenahi dulu tanpa membeli asesmen menyeluruh.'),
-    p('Give your team a prioritized list so they know what to address first and why.','Timmu mendapat urutan perbaikan yang jelas, lengkap dengan alasan setiap risiko perlu ditangani.'),
+    p('Help your team focus first on access risks that could expose or let the wrong people change important data.','Bantu tim Anda mendahulukan risiko akses yang bisa membuat data penting terlihat atau diubah oleh pihak yang tidak berhak.'),
     p('Make it easier to decide which business risks to prioritize when systems connect.','Lebih mudah menentukan risiko mana yang diprioritaskan ketika beberapa sistem saling terhubung.'),
   ],
 };
@@ -223,7 +224,7 @@ export default function Pricelist(){
             ):o.name[0]==='Premium Cinematic 3D Website'?(
               <ScrollProductArtwork lang={lang} premium/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'))?855:900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'||artwork==='15-web-safety-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'||artwork==='15-web-safety-v2'))?855:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
