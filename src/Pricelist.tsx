@@ -103,7 +103,7 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "Manage Meta Ads": "11-meta-v3",
   "Google Search Ads Management": "12-search",
   "Google SEO Management": "13-seo-v2",
-  "AI Search Optimization (ChatGPT)": "14-ai-search",
+  "AI Search Optimization (ChatGPT)": "14-ai-search-v2",
   "Website Security Check": "15-web-safety",
   "Web & API Access Assessment": "16-access",
   "Business Application Security Assessment": "17-business-security"
@@ -223,7 +223,7 @@ export default function Pricelist(){
             ):o.name[0]==='Premium Cinematic 3D Website'?(
               <ScrollProductArtwork lang={lang} premium/>
             ):artwork?(
-              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'))?855:900}/>
+              <ExpandableSocialArtwork className="pricing-art pricing-art-starter-photo pricing-art-social-catalog" background={artwork==='01-landing-v4'?'linear-gradient(180deg,#010a29 0%,#011349 26%,#010b2a 49%,#030718 59%,#b4bac5 64%,#f1fbff 72%,#d4dfed 81%,#cbd8e7 89%,#949eae 100%) left / 50% 100% no-repeat,linear-gradient(180deg,#010a28 0%,#011042 26%,#020d2f 49%,#080b16 59%,#4b4541 64%,#876f5b 72%,#4d2103 81%,#a18770 89%,#9a9491 100%) right / 50% 100% no-repeat':'#11245d'} src={`/assets/catalogue/${artwork}-${(artwork==='12-search-v2'||artwork==='10-ai-sales-agent-v2')?'id':lang}.webp`} alt={t(p('Illustration: ','Ilustrasi: '))+t(o.name)} label={t(p('Enlarge image: ','Perbesar gambar: '))+t(o.name)} closeLabel={t(p('Close image','Tutup gambar'))} width={artwork==='01-landing-v4'?1724:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'))?1840:1936} height={artwork==='01-landing-v4'?912:(artwork==='08-chat-starter-v2'||artwork==='09-chat-pilot-v2'||(artwork==='10-ai-sales-agent-v2'||artwork==='18-custom-agent-v2'||artwork==='13-seo-v2'||artwork==='14-ai-search-v2'))?855:900}/>
             ):<PriceArtwork group={g.id} index={j+1} storeLogo={o.name[0]==='App Store release'?'apple-app-store':o.name[0]==='Google Play release'?'google-play':undefined}/>}
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
@@ -309,11 +309,9 @@ export default function Pricelist(){
           <div className="pricing-subgroup"><h3>{t(p('Paid Ads','Iklan berbayar'))}</h3><p>{t(p('Ad spend is paid separately to the platform.','Saldo iklan dibayar terpisah ke platform.'))}</p>{renderOffers(g,0,2)}</div>
           <div className="pricing-subgroup"><h3>{t(p('Organic Search','Pencarian organik'))}</h3><p>{t(p('Choose monthly SEO for Google or content optimization for AI search such as ChatGPT. Neither service requires ad spend.','Pilih pengelolaan SEO bulanan untuk Google atau optimasi konten untuk pencarian AI seperti ChatGPT. Keduanya tidak memerlukan saldo iklan.'))}</p>{renderOffers(g,2)}
             <aside className="pricing-example" aria-labelledby="seo-example-title">
-              <span className="eyebrow">{t(p('EXAMPLE FROM OUR FOUNDER’S WORK','CONTOH PENGALAMAN FOUNDER'))}</span>
-              <h4 id="seo-example-title">{t(p('BarberSmart: making franchise information easier to find','BarberSmart: informasi kemitraan lebih mudah ditemukan'))}</h4>
-              <p>{t(p('Our founder helped with the official website and franchise materials for BarberSmart, and worked on improving how people looking for a barbershop franchise could find that information. Rankings and mentions can vary; we don’t guarantee a position.','Founder kami membantu website resmi dan materi kemitraan BarberSmart, serta mengupayakan agar informasinya lebih mudah ditemukan oleh orang yang mencari franchise barbershop. Posisi hasil pencarian bisa berubah dan tidak dijamin.'))}</p>
-              <p>{t(p('In a screenshot of a ChatGPT answer shared on November 11, 2026, BarberSmart appeared first in a list of barbershop franchises in Indonesia. This is one observed answer, not a permanent ranking or a Google result.','Dalam tangkapan layar satu jawaban ChatGPT yang dibagikan pada 11 November 2026, BarberSmart muncul di urutan pertama daftar pilihan waralaba barbershop di Indonesia. Ini satu contoh jawaban, bukan peringkat tetap atau hasil pencarian Google.'))}</p>
-              <a href="https://www.barbersmart.id/" target="_blank" rel="noopener noreferrer">{t(p('View the BarberSmart website','Lihat website BarberSmart'))}<ArrowUpRight size={15} aria-hidden="true"/></a>
+              <span className="eyebrow">{t(p('CLIENT PROJECT','CONTOH PROYEK KLIEN'))}</span>
+              <h4 id="seo-example-title">{t(p('BarberSmart · Work by DACA Labs','BarberSmart · Dikerjakan oleh DACA Labs'))}</h4>
+              <a href={lang==='en'?'/pricelist/proyek-barbersmart/en.html':'/pricelist/proyek-barbersmart/'}>{t(p('View the BarberSmart project','Lihat proyek BarberSmart'))}<ArrowUpRight size={15} aria-hidden="true"/></a>
             </aside>
           </div>
         </>:renderOffers(g)}
