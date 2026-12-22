@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2,X,MessageCircle,Phone} from 'lucide-react';
+import {ArrowUpRight,ArrowLeft,ArrowDown,Maximize2,X,MessageCircle,Phone,FileText,CircleCheck} from 'lucide-react';
 import {p,type Lang,type Pair} from './content';
 import './Pricelist.css';
 import {PriceArtwork} from './PriceArtwork';
@@ -228,7 +228,17 @@ export default function Pricelist(){
             <div className="pricing-card-body">
               {(starter||featured)&&<span className="pricing-card-tag mono">{starter?t(p('GOOD FIRST STEP','PAKET AWAL')):t(p('RECOMMENDED','REKOMENDASI'))}</span>}
               <h3>{o.name[0]==='AI Sales Agent'?t(p('AI Sales Agent Chatbot','Chatbot AI Sales Agent')):t(o.name)}</h3>
-              {o.name[0]==='Custom AI Agent Development'&&<p className="pricing-note" style={{margin:0,fontWeight:650}}>{t(p('Read documents · Move data between apps · Ask your team to approve','Baca dokumen · Pindahkan data antar aplikasi · Minta persetujuan admin'))}</p>}
+              {o.name[0]==='Custom AI Agent Development'&&<div style={{display:'grid',gap:4}}>
+                <div style={{display:'flex',flexWrap:'wrap',gap:'6px 12px',fontSize:'.8rem',color:'#27365c'}}>
+                  <span style={{display:'inline-flex',alignItems:'center',gap:4}}><FileText size={15} aria-hidden="true"/>{t(p('Read documents and move data','Baca dokumen dan pindahkan data'))}</span>
+                  <span style={{display:'inline-flex',alignItems:'center',gap:4}}><CircleCheck size={15} aria-hidden="true"/>{t(p('Admin approval','Persetujuan admin'))}</span>
+                </div>
+                <p className="pricing-note" style={{margin:0,fontWeight:650}}>{t(p('Free consultation · Integrations scoped to your needs','Konsultasi gratis · Integrasi sesuai kebutuhan'))}</p>
+                <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:4}} aria-label={t(p('Example technologies, selected per project','Contoh teknologi, dipilih sesuai proyek'))}>
+                  <span className="pricing-note" style={{margin:0,fontSize:'.72rem'}}>{t(p('Example technologies:','Contoh teknologi:'))}</span>
+                  {['OpenAI','Claude','n8n','Google Sheets'].map(name=><span key={name} style={{fontSize:'.72rem',border:'1px solid #d4def7',borderRadius:5,padding:'1px 5px',color:'#27365c'}}>{name}</span>)}
+                </div>
+              </div>}
               {o.name[0]==='AI Sales Agent'&&<div style={{display:'grid',gap:4}}>
                 <div style={{display:'flex',flexWrap:'wrap',gap:'6px 12px',fontSize:'.8rem',color:'#27365c'}}>
                   <span style={{display:'inline-flex',alignItems:'center',gap:4}}><MessageCircle size={15} aria-hidden="true"/>{t(p('Lead follow-up by chat','Follow-up lewat chat'))}</span>
