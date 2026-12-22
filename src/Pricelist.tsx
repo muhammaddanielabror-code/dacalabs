@@ -231,6 +231,15 @@ export default function Pricelist(){
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {highlights[o.name[0]]&&<p className="pricing-card-highlight">{t(highlights[o.name[0]])}</p>}
               <details className="pricing-card-details"><summary>{t(p('Benefits & scope','Manfaat & cakupan'))}</summary><p className="pricing-benefit">{t(benefits[g.id][j])}</p><p>{t(o.detail)}</p></details>
+              {o.name[0]==='Workflow automation'&&<details className="pricing-card-details pricing-renovation-demo" onToggle={event=>{const details=event.currentTarget;if(!details.open)details.querySelector('video')?.pause()}}>
+                <summary>{t(p('Watch the AI Sales Agent demo','Lihat Demo AI Sales Agent'))}</summary>
+                <p>{t(p('See how a lead from an ad turns into a renovation site-survey booking.','Lihat alur prospek dari iklan sampai booking survei renovasi.'))}</p>
+                <video key={lang} controls playsInline preload="none" width={720} height={900} style={{display:'block',width:'100%',maxHeight:480,background:'#101831',borderRadius:8,marginTop:8}} aria-label={t(p('Renovation lead and booking demo','Demo prospek dan booking survei renovasi'))}>
+                  <source src="/assets/demos/ai-sales-agent-renovation.mp4" type="video/mp4"/>
+                  <track kind="captions" label="English" srcLang="en" src="/assets/demos/ai-sales-agent-renovation-en.vtt" default={lang==='en'}/>
+                </video>
+                <a className="pricing-portfolio-link" href="/assets/demos/ai-sales-agent-renovation.mp4" target="_blank" rel="noopener noreferrer">{t(p('Open the video separately','Buka video di tab baru'))}<ArrowUpRight size={14} aria-hidden="true"/></a>
+              </details>}
               {o.name[0]==='Company website'&&<details className="pricing-card-details pricing-client-portfolio">
                 <summary>{t(p('View client portfolio','Lihat portofolio klien'))}</summary>
                 <div className="pricing-work-example">
