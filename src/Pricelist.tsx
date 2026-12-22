@@ -234,7 +234,11 @@ export default function Pricelist(){
                   <span style={{display:'inline-flex',alignItems:'center',gap:4}}><MessageCircle size={15} aria-hidden="true"/>{t(p('Lead follow-up by chat','Follow-up lewat chat'))}</span>
                   <span style={{display:'inline-flex',alignItems:'center',gap:4}}><Phone size={15} aria-hidden="true"/>{t(p('Optional AI calls','Telepon AI opsional'))}</span>
                 </div>
-                <p className="pricing-note" style={{margin:0}}>{t(p('Integration options: ','Opsi integrasi: '))}GoHighLevel · Twilio · ElevenLabs</p>
+                <p className="pricing-note" style={{margin:0,fontWeight:650}}>{t(p('Free consultation · 24/7 chatbot','Konsultasi gratis · Bot aktif 24/7'))}</p>
+                <div style={{display:'flex',flexWrap:'wrap',alignItems:'center',gap:4}} aria-label={t(p('Example technologies, selected per project','Contoh teknologi, dipilih sesuai proyek'))}>
+                  <span className="pricing-note" style={{margin:0,fontSize:'.72rem'}}>{t(p('Example technologies:','Contoh teknologi:'))}</span>
+                  {['Vapi','Claude','OpenAI','LangGraph','RAG','ElevenLabs'].map(name=><span key={name} style={{fontSize:'.72rem',border:'1px solid #d4def7',borderRadius:5,padding:'1px 5px',color:'#27365c'}}>{name}</span>)}
+                </div>
               </div>}
               <strong className="pricing-card-price">{t(o.price)}</strong>
               {o.name[0]==='AI Sales Agent'&&<p className="pricing-note">{t(p('One-time setup: '+usd(3_000_000)+'. First month: '+usd(6_500_000)+', before AI, messaging, or calling usage.','Setup sekali: Rp3 juta. Bulan pertama: Rp6,5 juta, belum termasuk pemakaian AI, pesan, dan telepon.'))}</p>}
