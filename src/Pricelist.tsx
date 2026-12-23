@@ -96,8 +96,8 @@ const catalogueArt: Readonly<Record<string,string>> = {
   "POS setup": "05-pos-owner",
   "Custom POS development": "19-pos-custom",
   "Mobile app development": "20-mobile-app",
-  "Google Play release": "06-play",
-  "App Store release": "07-ios",
+  "Google Play release": "06-play-v2",
+  "App Store release": "07-ios-v2",
   "WhatsApp Chatbot Starter": "08-chat-starter-v2",
   "WhatsApp chatbot pilot": "09-chat-pilot-v2",
   "AI Sales Agent": "10-ai-sales-agent-v2",
@@ -213,7 +213,7 @@ export default function Pricelist(){
   const renderOffers=(g:(typeof groups)[number],start=0,end=g.offers.length)=><ul className="pricing-list">{g.offers.slice(start,end).map((o,idx)=>{
           const j=start+idx;
           const artwork=o.name[0]==='Manage Meta Ads'?'11-meta-v4':o.name[0]==='Google Search Ads Management'?'12-search-v2':catalogueArt[o.name[0]];
-          const newDeploymentArtwork=artwork==='05-pos-owner'||artwork==='19-pos-custom'||artwork==='20-mobile-app';
+          const newDeploymentArtwork=artwork==='06-play-v2'||artwork==='07-ios-v2'||artwork==='05-pos-owner'||artwork==='19-pos-custom'||artwork==='20-mobile-app';
           const starter=o.name[0]==='WhatsApp Chatbot Starter';
           const featured=o.name[0]==='Social + Ads Growth';
           return <li key={o.name[0]} className={featured?"pricing-card pricing-card-featured":"pricing-card"}>
