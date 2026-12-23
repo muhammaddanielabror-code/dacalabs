@@ -71,7 +71,7 @@ function ScrollProductArtwork({lang,premium=false}:{lang:Lang;premium?:boolean})
   return <div className={`pricing-art pricing-scroll-campaign ${premium?'pricing-campaign-premium':'pricing-campaign-citrus'}`} ref={frame}>
     <div className="pricing-campaign-copy">
       <strong>WEBSITE 3D<br/>{premium?'PREMIUM CUSTOM':'STARTER'}</strong>
-      {!premium&&<span className="pricing-campaign-scroll-hint">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>}
+      {premium?<span style={{width:'49cqi',fontSize:'min(2.62cqi, 11px)',marginTop:'1.55cqi',lineHeight:1.12,textSizeAdjust:'100%',WebkitTextSizeAdjust:'100%',overflowWrap:'anywhere'}}>{id?'Dirancang khusus untuk produk atau layanan brand Anda.':'Designed around your brand’s products or services.'}</span>:<span className="pricing-campaign-scroll-hint">{id?<>Gulir untuk lihat<br/>produknya bergerak</>:<>Scroll to see the<br/>product move</>}</span>}
     </div>
     <div className="pricing-campaign-elements" aria-hidden="true">
       {premium?<div className="pricing-campaign-glow"/>:<>
